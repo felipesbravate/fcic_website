@@ -70,7 +70,7 @@ team switch, position card, tiles, timeline, trips...) stay in
 
 - Club crest, league logos, BIFL crests, flags: `public/assets/` (from the prototype).
 - AEC84 crests: `public/assets/teams-aec84/`, rendered from the Figma AEC84 team
-  component at 4x (2 Dec 2026). Sacachispas has no crest in Figma.
+  component at 4x (2 Dec 2026). Sacachispas added later the same day (Logo=Sacachispas_Futbol_Club).
 - Flags: only the 13 nationalities in the squad are in the repo. The Figma Flags
   page has 261; export more when a player needs one.
 
@@ -92,7 +92,7 @@ team switch, position card, tiles, timeline, trips...) stay in
 13. text/disabled is lavender/500 (#7376ab), was lavender/400. New tokens: lavender/500, text/accent-hover, text/accent-pressed, surface/light, Gradient/Card scrim, Shadow/Player name, and text styles Display/Giant, Display/XL, Heading/XS, Body/XLarge, Body/Large.
 14. Button Tiny is 24px high (size/control-xs), was 22px.
 15. standing-item: crest slot 25x20 (20px crest), 36px rows, 16px gaps, 8/16 padding, team name text/secondary.
-16. table-header (now Desktop / Mobile) and table-row (Desktop / Mobile), updated 2 Dec 2026: rows 56px, header 52px; position in Body/Large/Bold (white on desktop, secondary on mobile, yellow for FCIC); Team fills the width (crest 30x24 + 8, or 10 for FCIC, + name); FCIC points Heading/XS on desktop and Body/Large/Bold on mobile; no corner radius on the FCIC row. Mobile (below 1024px) uses 16px gaps and a 234px minimum Team column, so the table scrolls sideways on phones. One difference: the position column is 20px on mobile too (Figma: 10px in the row, 20px in the header), because a table column can't be two widths and "18" needs ~19px.
+16. table-header (now Desktop / Mobile) and table-row (Desktop / Mobile), updated 2 Dec 2026: rows 56px, header 52px; position in Body/Large/Bold (white on desktop, secondary on mobile, yellow for FCIC); Team fills the width (crest 30x24 + 8, or 10 for FCIC, + name); FCIC points Heading/XS on desktop and Body/Large/Bold on mobile; no corner radius on the FCIC row. Mobile (below 1280px; between 1024 and 1279 the table sits next to the summary and is too narrow for the Desktop gaps) uses 16px gaps and a 234px minimum Team column, so the table scrolls sideways on phones. One difference: the position column is 20px on mobile too (Figma: 10px in the row, 20px in the header), because a table column can't be two widths and "18" needs ~19px.
 
 Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card list
 show the team crest before the name. table-row and standing-item now have it in

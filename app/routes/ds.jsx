@@ -12,7 +12,7 @@ export const meta = () => [{ title: "Design system · FCIC" }, { name: "robots",
 
 const slug = (s) => s.toLowerCase().replace(/[/\s]+/g, "-");
 const BIFL = ["afc-gracia", "atleti", "belushis", "black-horse", "black-sheep", "branca-fc", "buena-futbol-sc-celebreak", "calcio-andino", "csd-torres-del-paine", "deportivo-venezuela-fc", "dynamo-fc", "fc-lusitanos-bcn", "interbcn", "lokomotiv-karamba", "onside-fc", "pobail-nua", "real-sitges-fc", "sporting-club-barcelona", "west-ham"];
-const AEC84 = ["andalucia", "antabamba", "atvalles", "bellavista", "canllong", "cervello", "descansa_fc", "guineueta", "eurobetis", "gladiador", "hospitalense", "llica", "lourdes", "montcada", "river", "rvallbona", "sistrells", "trinidad", "santrocmar", "vinyets", "youngtalent"];
+const AEC84 = ["andalucia", "antabamba", "atvalles", "bellavista", "canllong", "cervello", "descansa_fc", "guineueta", "eurobetis", "gladiador", "hospitalense", "llica", "lourdes", "montcada", "river", "rvallbona", "sistrells", "trinidad", "santrocmar", "vinyets", "youngtalent", "sacachispas"];
 const US = { name: "FC Independent", crest: "/assets/crest.svg" };
 const THEM = { name: "Calcio Andino", crest: "/assets/teams/calcio-andino.webp" };
 const INFO = [{ label: "Date", value: "Sat 28 Nov" }, { label: "Time", value: "21:00" }, { label: "Ground", value: "Montañesa" }];

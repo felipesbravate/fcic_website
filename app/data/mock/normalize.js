@@ -26,13 +26,14 @@ const VET_NAMES = {
 };
 
 // AEC84 crests saved in public/assets/teams-aec84/<file>.webp (exported from
-// the Figma "AEC84 team" component). Sacachispas has none yet.
+// the Figma "AEC84 team" component).
 const VET_CRESTS = {
   "V. Guineueta": "guineueta", "P. Barcelonista Cervelló": "cervello", "Bellavista Milan": "bellavista",
   "V. Montcada": "montcada", "V. Can Llong B": "canllong", "UD Eurobetis Badalona": "eurobetis",
   "V. Gladiador": "gladiador", "At. Vallès": "atvalles", "Trinidad-Palamós": "trinidad",
   "YTBS Sant Roc Mar": "santrocmar", "UD Lourdes A": "lourdes", "V. Hospitalense B": "hospitalense",
   "CE Lliçà d'Amunt": "llica", "UD Andalucía": "andalucia", "V. Sistrell": "sistrells", "Young-Talent": "youngtalent",
+  "Sacachispas": "sacachispas",
 };
 
 // AEC84 venue codes -> full name and the short form used on the home page.

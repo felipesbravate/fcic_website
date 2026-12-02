@@ -514,7 +514,8 @@ body {
 .stat-strip dt { color: var(--color-text-tertiary); text-transform: uppercase; }
 .stat-strip dd { order: -1; }
 
-/* table-header (147:1614) + table-row (52:826), Surface Mobile below 1024px and Desktop above */
+/* table-header (147:1614) + table-row (52:826): Surface Mobile below 1280px, Desktop from 1280px
+   (at 1024-1279 the table sits next to the summary and is too narrow for the Desktop gaps) */
 .league-table { overflow-x: auto; border-color: rgba(255, 255, 255, .13); background: var(--color-surface-glass); }
 .league-table table { width: 100%; border-collapse: collapse; }
 .league-table th, .league-table td { box-sizing: content-box; height: 56px; padding: 0 0 0 var(--spacing-md); text-align: center; white-space: nowrap; }
@@ -544,7 +545,7 @@ body {
 .league-table tbody tr.is-us > * { color: var(--color-text-primary); font-weight: 600; }
 .league-table tbody tr.is-us > :first-child { color: var(--color-text-accent); }
 .league-table tbody tr.is-us > :nth-child(3) { font-size: 16px; line-height: 20px; } /* Body/Large/Bold (Mobile) */
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .league-table table { table-layout: fixed; }
   .league-table th, .league-table td { padding-left: var(--spacing-3xl); }
   .league-table tr > :first-child { padding-left: var(--spacing-xl); }
