@@ -91,7 +91,7 @@ team switch, position card, tiles, timeline, trips...) stay in
 12. Teams without a crest show the Generic shield in tables and lists, so names stay aligned.
 13. text/disabled is lavender/500 (#7376ab), was lavender/400. New tokens: lavender/500, text/accent-hover, text/accent-pressed, surface/light, Gradient/Card scrim, Shadow/Player name, and text styles Display/Giant, Display/XL, Heading/XS, Body/XLarge, Body/Large.
 14. Button Tiny is 24px high (size/control-xs), was 22px.
-15. standing-item: crest slot 25x20 (20px crest, updated by Felipe in Figma), 36px rows, 16px gaps, 8/16 padding, team name text/secondary. table-row: FCIC row radius/md. The team column stays 360px including the crest: Figma's 398 (crest + 8 + 360) makes the row 942px, wider than the 912px component and the 911px table, and pushes Goals out of view.
+15. standing-item: crest slot 25x20 (20px crest), 36px rows, 16px gaps, 8/16 padding, team name text/secondary. table-row: FCIC row radius/md; the Team column is 360px in total: crest 30 + gap 8 (10 in the FCIC row) + name 322 (Felipe, 2 Dec 2026), so it lines up with table-header.
 
 Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card list
 show the team crest before the name. table-row and standing-item now have it in

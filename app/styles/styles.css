@@ -541,7 +541,7 @@ body {
   .league-table table { min-width: 0; table-layout: fixed; }
   .league-table th, .league-table td { box-sizing: content-box; padding: 0 0 0 var(--spacing-3xl); }
   .league-table tr > :first-child { width: 12px; padding-left: var(--spacing-xl); }
-  .league-table th:nth-child(2) { width: 360px; } /* crest + name; 398 (Figma) overflows the 911px table */
+  .league-table th:nth-child(2) { width: 360px; } /* table-row Team: crest 30 + gap 8 + name 322 */
   .league-table tr > :nth-child(3) { width: 32px; }
   .league-table tr > :nth-child(n+4):nth-child(-n+7) { width: 24px; }
   .league-table tr > :nth-child(n+5):nth-child(-n+7) { padding-left: var(--spacing-xl); }
