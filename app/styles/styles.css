@@ -204,7 +204,7 @@ body {
 .match-card__head .league { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 .match-card__teams { display: flex; flex-direction: column; gap: var(--spacing-xs); }
 .match-card__team { display: flex; align-items: center; gap: var(--spacing-sm); }
-.match-card__team img, .match-card__team .crest-generic { width: 24px; height: 24px; object-fit: contain; flex: none; } /* team crests: 24px (Felipe, 2 Dec 2026) */
+.match-card__team img, .match-card__team .crest-generic { width: 30px; height: 24px; object-fit: contain; flex: none; } /* card-teams: crest box 30x24 */
 .match-card__team--away .t-heading-s { color: var(--color-text-secondary); }
 
 
@@ -297,9 +297,10 @@ body {
 .table-mini { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--spacing-sm); }
 .table-mini li {
   display: grid; grid-template-columns: 16px 1fr auto; align-items: center;
-  gap: var(--spacing-xl); padding: var(--spacing-xs) var(--spacing-sm);
+  gap: var(--spacing-md); padding: var(--spacing-xs) var(--spacing-md); /* standing-item: 40px row */
   border-radius: var(--radius-sm); color: var(--color-text-tertiary);
 }
+.table-mini li:not(.is-us) > :nth-child(2) { color: var(--color-text-secondary); }
 .table-mini li > :last-child { text-align: right; }
 .table-mini li.is-us { background: var(--gradient-accent-glass); color: var(--color-text-primary); font-weight: 600; }
 
@@ -530,6 +531,9 @@ body {
 .league-table tr > :first-child { width: 20px; padding-left: var(--spacing-xl); font-size: 16px; line-height: 20px; letter-spacing: 1.2px; color: var(--color-text-primary); }
 .league-table tr > :last-child { padding-right: var(--spacing-xl); }
 .league-table tbody tr.is-us { background: var(--gradient-accent-glass); }
+.league-table tbody tr.is-us > :first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.league-table tbody tr.is-us > :last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.league-table tbody tr.is-us .team-cell { gap: 10px; }
 .league-table tbody tr.is-us > * { color: var(--color-text-primary); font-weight: 600; }
 .league-table tbody tr.is-us > :first-child { color: var(--color-text-accent); }
 .league-table tbody tr.is-us > :nth-child(3) { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 20px; line-height: 20px; letter-spacing: -0.01em; } /* Heading/S */
@@ -537,7 +541,7 @@ body {
   .league-table table { min-width: 0; table-layout: fixed; }
   .league-table th, .league-table td { box-sizing: content-box; padding: 0 0 0 var(--spacing-3xl); }
   .league-table tr > :first-child { width: 12px; padding-left: var(--spacing-xl); }
-  .league-table th:nth-child(2) { width: 360px; }
+  .league-table th:nth-child(2) { width: 360px; } /* crest + name; 398 (Figma) overflows the 911px table */
   .league-table tr > :nth-child(3) { width: 32px; }
   .league-table tr > :nth-child(n+4):nth-child(-n+7) { width: 24px; }
   .league-table tr > :nth-child(n+5):nth-child(-n+7) { padding-left: var(--spacing-xl); }
@@ -786,15 +790,15 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* Opponent crests (BIFL first team), 96px WebP shown at 20px */
-.team-crest { width: 24px; height: 24px; object-fit: contain; flex: none; display: inline-block; vertical-align: middle; } /* team crests: 24px */
+/* Team crests (BIFL team / AEC84 team): 24px crest centred in a 30x24 box, as in Figma */
+.team-crest { width: 30px; height: 24px; object-fit: contain; flex: none; display: inline-block; vertical-align: middle; }
 .results-row__home, .results-row__away { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; }
 .results-row__home { justify-content: flex-end; }
 .team-cell { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
 
-.scoreline dt { display: flex; align-items: center; gap: var(--spacing-xs); }
-@media (min-width: 900px) { .results-row__home, .results-row__away { gap: var(--spacing-sm); } }
+.scoreline dt { display: flex; align-items: center; gap: var(--spacing-sm); } /* card-teams: 12px */
 .table-mini li > span:nth-child(2) { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; }
+.table-mini li.is-us > span:nth-child(2) { gap: 10px; }
 
 /* Player card info (Figma 42:5140): number in its own column so the name AND the country line
    both start at the same x, whatever the number's width (1 or 2 digits). */

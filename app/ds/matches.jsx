@@ -22,13 +22,13 @@ export function ScoreX({ className = "score-x", size = 8 }) {
 export function CardTeams({ type = "Home", us, them }) {
   const ours = (
     <div className="match-card__team" key="us">
-      <img src={us.crest} width="24" height="28" alt="" />
+      <img src={us.crest} width="30" height="24" alt="" />
       <span className="t-heading-m">{us.name}</span>
     </div>
   );
   const theirs = (
     <div className="match-card__team match-card__team--away" key="them">
-      {them.crest ? <img src={them.crest} width="28" height="28" alt="" /> : <GenericCrest />}
+      {them.crest ? <img src={them.crest} width="30" height="24" alt="" /> : <GenericCrest />}
       <span className="t-heading-s">{them.name}</span>
     </div>
   );
