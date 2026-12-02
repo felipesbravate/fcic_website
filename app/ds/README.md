@@ -35,8 +35,8 @@ fails if the CSS is out of date.
 | League (6:27) | `League` | `league`: BIFL, AEC84 |
 | BIFL team (19:173), AEC84 team (131:650) | `TeamLogo`, `GenericCrest` | `src` (crest file), Generic when there's none |
 | la-nostra-birra (36:3610) | `LaNostraBirra` | |
-| Button (16:163) | `Button` | `variant`: Primary, Secondary, Tertiary · `size`: Medium, Small, Tiny · `disabled`. Hover, Pressed and Focus are CSS states |
-| Action link (101:3426) | `ActionLink` | `variant` · `size` · `selected` (Selected / Unselected) · `trailingIcon` |
+| Button (16:163) | `Button` | `label` · `variant`: Primary, Secondary, Tertiary · `size`: Medium, Small, Tiny · `disabled`. Hover, Pressed and Focus are CSS states |
+| Action link (101:3426) | `ActionLink` | `label` · `trailingIcon` · `variant` · `size` · `selected` (Selected / Unselected) |
 | Language switcher (6:7) | `LanguageSwitcher` | `languages` |
 | label (37:4233) | `Label` | |
 | Divider (22:178) | `Divider` | |
@@ -45,7 +45,7 @@ fails if the CSS is out of date.
 | icon (114:4759) | `CaptainIcon` | `size`: Small, Large |
 | Top-nav (80:723) | `TopNav` | `active` (Figma: Active=Home) |
 | Footer (110:3566) | `Footer` | Surface Desktop / Mobile follows the screen width |
-| player-card (42:5140) | `PlayerCard` | `number`, `name`, `captain`, `photo` |
+| player-card (42:5140) | `PlayerCard` | `player` (photo), `number`, `captain` |
 | player-card-name (111:609) | `PlayerCardName` | `number`, `name` |
 | player-card-country (75:664) | `PlayerCardCountry` | `country`, `flag` |
 | player/tiny (82:3186) | `PlayerTiny` | `number`, `name` |
@@ -53,12 +53,12 @@ fails if the CSS is out of date.
 | player/medium (42:5392) | `PlayerMedium` | `number`, `name` |
 | card-teams (132:997) | `CardTeams` | `type`: Home, Away |
 | Match card (15:885) | `MatchCard` | Team (First team / Veteranos) = `title` + `league` |
-| result (49:745) | `Result` | `type`: Win, Draw, Loss |
+| result (49:745) | `Result` | `type`: Win, Draw, Loss · `homeScore`, `awayScore` |
 | result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN |
-| results-row (49:761) | `ResultsRow` | `where`: Home, Away |
+| results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary` · `where`: Home, Away |
 | results-card (28:531) | `ResultsCard` | Team = `title` |
 | table-header (52:815) | `TableHeader` | |
-| table-row (52:826) | `TableRow` (inside `LeagueTable`) | `type`: Regular, FCIC |
+| table-row (52:826) | `TableRow` (inside `LeagueTable`) | `position`, `team`, `points`, `played`, `won`, `drawn`, `lost`, `goalDifference`, `goals` · `type`: Regular, FCIC |
 | standing-item (23:183) | `StandingItem` | `type`: Default, FCIC |
 | standing-card (25:227) | `StandingCard` | |
 

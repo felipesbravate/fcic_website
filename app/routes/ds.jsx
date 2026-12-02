@@ -51,7 +51,7 @@ export default function DesignSystem() {
         <Section title="Button">
           {["Primary", "Secondary", "Tertiary"].map((v) => (
             <Row key={v}>
-              {["Medium", "Small", "Tiny"].map((s) => <Button key={s} variant={v} size={s}>Label</Button>)}
+              {["Medium", "Small", "Tiny"].map((s) => <Button key={s} variant={v} size={s} label="Label" />)}
               <Button variant={v} disabled>Disabled</Button>
             </Row>
           ))}
@@ -60,7 +60,7 @@ export default function DesignSystem() {
         <Section title="Action link">
           {["Primary", "Secondary", "Tertiary"].map((v) => (
             <Row key={v}>
-              {["Medium", "Small", "Tiny"].map((s) => <ActionLink key={s} variant={v} size={s} href="#" trailingIcon>Link</ActionLink>)}
+              {["Medium", "Small", "Tiny"].map((s) => <ActionLink key={s} variant={v} size={s} href="#" trailingIcon label="Link" />)}
               <ActionLink variant={v} size="Small" href="#" selected>Selected</ActionLink>
               <ActionLink variant={v} size="Small" href="#" selected={false}>Unselected</ActionLink>
             </Row>
@@ -90,7 +90,7 @@ export default function DesignSystem() {
 
         <Section title="Players">
           <Row>
-            <div style={{ width: 282 }}><PlayerCard number={10} name="Roger" flag="catalunya.svg" country="Catalonia" captain photo={{ src: "/assets/squad/roger.webp", width: 562, height: 337 }} /></div>
+            <div style={{ width: 282 }}><PlayerCard number={10} name="Roger" flag="catalunya.svg" country="Catalonia" captain player={{ src: "/assets/squad/roger.webp", width: 562, height: 337 }} /></div>
             <PlayerCardName number={0} name="Name" flag="catalunya.svg" country="Catalonia" />
             <PlayerCardCountry flag="brazil.svg" country="Brazil" />
           </Row>
@@ -103,13 +103,13 @@ export default function DesignSystem() {
             <MatchCard title="Veteranos" league={<League league="AEC84" width={23} height={28} className="league" />} type="Away" us={US} them={{ name: "V. Montcada", crest: "/assets/teams-aec84/montcada.webp" }} info={INFO} />
           </div>
           <Row>
-            <Result type="Win" home={1} away={0} /> <Result type="Draw" home={1} away={1} /> <Result type="Loss" home={0} away={1} />
+            <Result type="Win" homeScore={1} awayScore={0} /> <Result type="Draw" homeScore={1} awayScore={1} /> <Result type="Loss" homeScore={0} awayScore={1} />
             {["CA", "ES", "EN"].flatMap((l) => ["Victory", "Draw", "Lost"].map((r) => <ResultBadge key={l + r} result={r} language={l} />))}
           </Row>
           <div className="glass-table">
             <ul>
-              <ResultsRow where="Home" date="Sun 22 Nov" matchday="Matchday 10" home={US} away={THEM} result={{ type: "Draw", home: 1, away: 1 }} ground="Camp Futbol Canyelles" />
-              <ResultsRow where="Away" date="Sun 22 Nov" matchday="Matchday 10" home={THEM} away={US} result={{ type: "Win", home: 0, away: 2 }} ground="Campo" scorers={<Scorers label="Goals" names="Cesar R ×2" />} />
+              <ResultsRow where="Home" date="Sun 22 Nov" matchday="Matchday 10" fcic={US} adversary={THEM} result={{ type: "Draw", homeScore: 1, awayScore: 1 }} ground="Camp Futbol Canyelles" />
+              <ResultsRow where="Away" date="Sun 22 Nov" matchday="Matchday 10" fcic={US} adversary={THEM} result={{ type: "Win", homeScore: 0, awayScore: 2 }} ground="Campo" scorers={<Scorers label="Goals" names="Cesar R ×2" />} />
             </ul>
           </div>
           <div className="grid-2">
@@ -122,8 +122,8 @@ export default function DesignSystem() {
         <Section title="Standings">
           <LeagueTable columns={["#", "Team", "Pts", "P", "W", "D", "L", "GD", "Goals"].map((label) => ({ label, title: label }))}
             rows={[
-              { pos: 2, team: THEM, points: 16, played: 7, won: 5, drawn: 1, lost: 1, gd: "+11", goals: "20 - 9" },
-              { type: "FCIC", pos: 3, team: US, points: 18, played: 9, won: 5, drawn: 3, lost: 1, gd: "+7", goals: "25 - 18" },
+              { position: 2, team: THEM, points: 16, played: 7, won: 5, drawn: 1, lost: 1, goalDifference: "+11", goals: "20 - 9" },
+              { type: "FCIC", position: 3, team: US, points: 18, played: 9, won: 5, drawn: 3, lost: 1, goalDifference: "+7", goals: "25 - 18" },
             ]} />
           <div className="grid-2">
             <StandingCard title="Veterans · AEC84" position="3rd" points="21 points of 30"

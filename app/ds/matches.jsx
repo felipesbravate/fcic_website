@@ -61,11 +61,11 @@ export function MatchCard({ title, league, type, us, them, info }) {
 
 const RESULT_TYPE = { Win: "win", Draw: "draw", Loss: "loss" };
 
-/** result (score pill). type: "Win" | "Draw" | "Loss"; home/away: goals, home first. */
-export function Result({ type, home, away, title }) {
+/** result (score pill). Figma props: Type (Win | Draw | Loss), Home score, Away score. */
+export function Result({ type, homeScore, awayScore, title }) {
   return (
     <span className={`result result--${RESULT_TYPE[type]}`} title={title}>
-      <b>{home}</b><ScoreX size={11} /><b>{away}</b>
+      <b>{homeScore}</b><ScoreX size={11} /><b>{awayScore}</b>
     </span>
   );
 }
@@ -83,10 +83,12 @@ export function ResultBadge({ result, language = "CA", title }) {
 }
 
 /**
- * results-row (matches page). where: "Home" | "Away" (FCIC's side).
- * home / away: { name, crest }; result: { type, home, away, title }.
+ * results-row (matches page). Figma props: Date, Matchday, Ground, FCIC, Adversary,
+ * Where ("Home" | "Away": FCIC's side, so Away puts the adversary first).
+ * fcic / adversary: { name, crest }; result: Result props.
  */
-export function ResultsRow({ where = "Home", date, dateTime, matchday, home, away, result, ground, scorers }) {
+export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, fcic, adversary, result, scorers }) {
+  const [home, away] = where === "Away" ? [adversary, fcic] : [fcic, adversary];
   return (
     <li className={cx("results-row", where === "Away" && "results-row--away", scorers && "results-row--scorers")}>
       <div className="results-row__when">

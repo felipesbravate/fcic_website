@@ -11,7 +11,7 @@ export function LeagueTable({ columns, rows }) {
           <TableHeader columns={columns} />
         </thead>
         <tbody>
-          {rows.map((r) => <TableRow key={r.pos} {...r} />)}
+          {rows.map((r) => <TableRow key={r.position} {...r} />)}
         </tbody>
       </table>
     </div>
@@ -29,18 +29,22 @@ export function TableHeader({ columns }) {
   );
 }
 
-/** table-row. type: "Regular" | "FCIC". team: { name, crest }. */
-export function TableRow({ type = "Regular", pos, team, points, played, won, drawn, lost, gd, goals }) {
+/**
+ * table-row. Figma props: Type ("Regular" | "FCIC"), Position, Team, Points, Played,
+ * Won, Drawn, Lost, Goal difference, Goals. team: name, or { name, crest }.
+ */
+export function TableRow({ type = "Regular", position, team, points, played, won, drawn, lost, goalDifference, goals }) {
+  if (typeof team === "string") team = { name: team, crest: null };
   return (
     <tr className={type === "FCIC" ? "is-us" : undefined}>
-      <td>{pos}</td>
+      <td>{position}</td>
       <th scope="row"><span className="team-cell"><TeamLogo src={team.crest} />{team.name}</span></th>
       <td>{points}</td>
       <td>{played}</td>
       <td>{won}</td>
       <td>{drawn}</td>
       <td>{lost}</td>
-      <td>{gd}</td>
+      <td>{goalDifference}</td>
       <td><span>{goals}</span></td>
     </tr>
   );

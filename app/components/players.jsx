@@ -19,7 +19,7 @@ export function PlayerCard({ player }) {
       name={player.name}
       flag={NATIONALITIES[player.nationality]?.flag}
       country={NATIONALITIES[player.nationality]?.[lang]}
-      photo={player.photos.card}
+      player={player.photos.card}
       captain={player.captain}
       captainLabel={t.captain}
       href={pagePath("player", lang, player.slug)}

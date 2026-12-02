@@ -17,9 +17,10 @@ const BTN_VARIANT = { Primary: "btn--primary", Secondary: "btn--secondary", Tert
  * Button (16:163).
  * variant: "Primary" | "Secondary" | "Tertiary"; size: "Medium" | "Small" | "Tiny".
  * State (Hover, Pressed, Focus) comes from CSS; Disabled = `disabled`.
- * `caps` uppercases the label (the site's section buttons). With `href` it renders a link.
+ * label: Figma "Label" (children work too). `caps` uppercases it (the site's section
+ * buttons). With `href` it renders a link.
  */
-export function Button({ variant = "Primary", size = "Medium", href, caps = false, disabled = false, className, children, ...rest }) {
+export function Button({ label, variant = "Primary", size = "Medium", href, caps = false, disabled = false, className, children = label, ...rest }) {
   const cls = cx("btn", BTN_VARIANT[variant], BTN_SIZE[size], caps && "btn--caps", className);
   if (href && !disabled) return <DSLink className={cls} href={href} {...rest}>{children}</DSLink>;
   return <button type="button" className={cls} disabled={disabled} {...rest}>{children}</button>;
@@ -40,9 +41,9 @@ const ICON_SIZE = { Medium: 16, Small: 14, Tiny: 12 };
  * Action link (101:3426).
  * variant: "Primary" | "Secondary" | "Tertiary"; size: "Medium" | "Small" | "Tiny";
  * selected: true / false for nav-style links (State=Selected / Unselected), undefined otherwise;
- * trailingIcon: the arrow (Figma "Trailing icon").
+ * label: Figma "Label" (children work too); trailingIcon: Figma "Trailing icon" (the arrow).
  */
-export function ActionLink({ variant = "Primary", size = "Medium", selected, trailingIcon = false, href, className, children, ...rest }) {
+export function ActionLink({ label, variant = "Primary", size = "Medium", selected, trailingIcon = false, href, className, children = label, ...rest }) {
   const cls = cx("action-link", `action-link--${variant.toLowerCase()}`, LINK_SIZE[size],
     selected === true && "is-selected", selected === false && "is-unselected", className);
   return (

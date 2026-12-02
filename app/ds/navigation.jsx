@@ -22,7 +22,7 @@ export function TopNav({ homeHref, links, active, languages, navLabel, langLabel
         <ul className="topnav__links">
           {links.map((l) => (
             <li key={l.key}>
-              <ActionLink size="Small" selected={l.key === active} href={l.href}>{l.label}</ActionLink>
+              <ActionLink size="Small" selected={l.key === active} href={l.href} label={l.label} />
             </li>
           ))}
         </ul>
@@ -66,7 +66,7 @@ export function Footer({ sponsorsLabel, sponsors, newTabText, signature, contact
         </div>
         <ul className="signature__links">
           {contacts.map((c) => (
-            <li key={c.href}><ActionLink size="Tiny" trailingIcon={c.trailingIcon} href={c.href}>{c.label}</ActionLink></li>
+            <li key={c.href}><ActionLink size="Tiny" trailingIcon={c.trailingIcon} href={c.href} label={c.label} /></li>
           ))}
         </ul>
       </div>

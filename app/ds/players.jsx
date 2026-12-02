@@ -14,7 +14,7 @@ export function PlayerCardCountry({ flag, country }) {
   return <span className="nationality"><Flag file={flag} />{country}</span>;
 }
 
-/** player-card-name: number (Heading/XS, text/negative), name, country. */
+/** player-card-name. Figma props: Name, Number; plus the country line. */
 export function PlayerCardName({ number, name, flag, country }) {
   return (
     <span className="player-card__info">
@@ -26,10 +26,11 @@ export function PlayerCardName({ number, name, flag, country }) {
 }
 
 /**
- * player-card (282x224). photo: { src, width, height }; captain shows the armband.
- * With href the whole card is a link.
+ * player-card (282x224). Figma props: Player (the photo: { src, width, height }),
+ * Number, Captain; plus name and country for player-card-name. With href it's a link.
  */
-export function PlayerCard({ number, name, flag, country, photo, captain = false, captainLabel, href }) {
+export function PlayerCard({ player, number, captain = false, name, flag, country, captainLabel, href }) {
+  const photo = player;
   const body = (
     <>
       <span className="player-card__bignum" aria-hidden="true">{number}</span>

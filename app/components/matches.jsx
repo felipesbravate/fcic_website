@@ -134,9 +134,9 @@ export function ResultsRow({ match }) {
       date={shortDate(match.date, lang)}
       dateTime={match.date}
       matchday={matchday}
-      home={match.home}
-      away={match.away}
-      result={{ type: RESULT_TYPE[o], home: match.score.home, away: match.score.away, title: t.outcome[o] }}
+      fcic={match.home.isUs ? match.home : match.away}
+      adversary={opponent(match)}
+      result={{ type: RESULT_TYPE[o], homeScore: match.score.home, awayScore: match.score.away, title: t.outcome[o] }}
       ground={match.venue?.name ?? ""}
       scorers={scorersLine(t, match)}
     />
@@ -186,10 +186,10 @@ export function LeagueTable({ rows }) {
       columns={t.th.map((label, i) => ({ label, title: t.thTitle[i] }))}
       rows={rows.map((r) => ({
         type: r.team.isUs ? "FCIC" : "Regular",
-        pos: r.pos,
+        position: r.pos,
         team: { name: r.team.name, crest: r.team.crest },
         points: r.points, played: r.played, won: r.won, drawn: r.drawn, lost: r.lost,
-        gd: r.gd > 0 ? `+${r.gd}` : r.gd,
+        goalDifference: r.gd > 0 ? `+${r.gd}` : r.gd,
         goals: r.gf != null ? `${r.gf} - ${r.ga}` : "–",
       }))}
     />
@@ -198,5 +198,5 @@ export function LeagueTable({ rows }) {
 
 /** "All matches" / "Full standings" section buttons. */
 export function AllMatchesButton({ to, children }) {
-  return <Button variant="Secondary" size="Small" caps href={to}>{children}</Button>;
+  return <Button variant="Secondary" size="Small" caps href={to} label={children} />;
 }
