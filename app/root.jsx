@@ -1,7 +1,7 @@
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import { langFromPath } from "./i18n/index.js";
-import { TeamProvider } from "./components/layout.jsx";
-import "./styles/tokens.css";
+import { DSRouterProvider, TeamProvider } from "./components/layout.jsx";
+import "./ds/tokens/tokens.css";
 import "./styles/styles.css";
 import "./styles/app.css";
 
@@ -34,9 +34,11 @@ export function Layout({ children }) {
 
 export default function App() {
   return (
-    <TeamProvider>
-      <Outlet />
-    </TeamProvider>
+    <DSRouterProvider>
+      <TeamProvider>
+        <Outlet />
+      </TeamProvider>
+    </DSRouterProvider>
   );
 }
 

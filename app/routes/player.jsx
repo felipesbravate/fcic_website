@@ -6,7 +6,8 @@ import { pagePath } from "../routes-meta.js";
 import { useLang, useT } from "../i18n/index.js";
 import { NATIONALITIES } from "../content/club.js";
 import { PageShell, TopNav } from "../components/layout.jsx";
-import { CaptainMark, Flag, PlayerTiny } from "../components/players.jsx";
+import { CaptainIcon, Flag, PlayerTiny } from "../components/players.jsx";
+import { BackNav } from "../ds/index.js";
 import NotFound from "./not-found.jsx";
 
 const load = async ({ params }) => {
@@ -44,9 +45,7 @@ export default function Player() {
           <img className="player-hero__photo" src={hero.src} srcSet={`${hero.src} 1x, ${hero.src2x} 2x`} width="1086" height="1448" alt={p.name} />
           <div className="player-hero__main">
             <div className="player-hero__title">
-              <Link className="back-nav" to={pagePath("squad", lang)}>
-                <img src="/assets/back-arrow.svg" width="14" height="14" alt="" />{t.backSquad}
-              </Link>
+              <BackNav href={pagePath("squad", lang)}>{t.backSquad}</BackNav>
               <h1><span className="player-hero__num">{`#${p.number}`}</span> <span className="player-hero__name">{p.name}</span></h1>
             </div>
 
@@ -63,7 +62,7 @@ export default function Player() {
 
             <section className="profile-card glass glass--default" aria-labelledby="profile-title">
               <h2 id="profile-title" className="t-overline-eyebrow dash dash--wide">{t.profile}</h2>
-              {p.captain && <CaptainMark className="profile-card__captain" />}
+              {p.captain && <CaptainIcon className="profile-card__captain" label={t.captain} />}
               <dl className="profile-card__list">
                 <div><dt>{t.profLabels.position}</dt><dd>{position}</dd></div>
                 <div><dt>{t.profLabels.team}</dt><dd>{t.team[p.team]}</dd></div>

@@ -1,0 +1,34 @@
+// 01 · Brand & leagues: Escudo, League, BIFL team, AEC84 team, la-nostra-birra.
+
+/** Escudo (27:197). type: "Default" | "One-color" */
+export function Escudo({ type = "Default", width = 41, height = 48, className, alt = "" }) {
+  const src = type === "One-color" ? "/assets/crest-mono.svg" : "/assets/crest.svg";
+  return <img className={className} src={src} width={width} height={height} alt={alt} />;
+}
+
+const LEAGUE_ASSET = { BIFL: "/assets/league-bifl.svg", AEC84: "/assets/league-aec84.png" };
+
+/** League (6:27). league: "BIFL" | "AEC84"; width/height set where it's placed. */
+export function League({ league, width, height, className }) {
+  return <img className={className} src={LEAGUE_ASSET[league]} width={width} height={height} alt={league} />;
+}
+
+/** BIFL team (19:173) and AEC84 team (131:650): a team crest, or the Generic shield. */
+export function TeamLogo({ src, size = 20, className = "team-crest", generic = false }) {
+  if (src) return <img className={className} src={src} width={size} height={size} alt="" />;
+  return generic ? <GenericCrest /> : null;
+}
+
+/** "Generic" variant of BIFL team / AEC84 team. */
+export function GenericCrest() {
+  return (
+    <svg className="crest-generic" viewBox="0 0 24 28" aria-hidden="true">
+      <path d="M12 1.5 2.5 5v8.5c0 6 4.2 10.6 9.5 13 5.3-2.4 9.5-7 9.5-13V5L12 1.5Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+/** la-nostra-birra (36:3610) */
+export function LaNostraBirra({ width = 142, height = 160, className }) {
+  return <img className={className} src="/assets/la-nostra-birra.svg" width={width} height={height} alt="" />;
+}

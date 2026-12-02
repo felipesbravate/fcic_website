@@ -10,7 +10,8 @@
     "preview": "node scripts/serve-build.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "mock-api": "node scripts/mock-api.mjs"
+    "mock-api": "node scripts/mock-api.mjs",
+    "tokens": "node scripts/build-tokens.mjs"
   },
   "dependencies": {
     "@react-router/node": "^7.18.5",

@@ -2,16 +2,10 @@ import { pageMeta } from "../lib/meta.js";
 import { fill, plainDate, useLang } from "../i18n/index.js";
 import { CLASSICS as C } from "../content/traditions.js";
 import { Eyebrow, PageHero, PageShell } from "../components/layout.jsx";
+import { ScoreX } from "../ds/index.js";
 
 export const meta = ({ location }) => pageMeta({ location, page: "classics" });
 
-function ScoreX() {
-  return (
-    <svg className="score-x" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
-      <path d="M0 7.364L2.674 3.542L0.196 0H2.534L3.934 2.212H4.004L5.418 0H7.616L5.124 3.528L7.756 7.364H5.46L3.864 4.858H3.794L2.198 7.364H0Z" fill="currentColor" />
-    </svg>
-  );
-}
 
 export default function Classics() {
   const lang = useLang();

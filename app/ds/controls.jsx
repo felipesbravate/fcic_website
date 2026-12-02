@@ -1,0 +1,111 @@
+// 02 · Controls & primitives: Button, Action link, Language switcher, label,
+// Divider, dash-ornament, back-nav, icon (captain), and Text for text styles.
+import { DSLink } from "./link.jsx";
+import { textStyleClass } from "./text-style.js";
+
+const cx = (...c) => c.filter(Boolean).join(" ");
+
+/** Any Figma text style on any element: <Text style="Heading/M" as="h2">. */
+export function Text({ style, as: Tag = "p", className, children, ...rest }) {
+  return <Tag className={cx(textStyleClass(style), className)} {...rest}>{children}</Tag>;
+}
+
+const BTN_SIZE = { Medium: null, Small: "btn--sm", Tiny: "btn--xs" };
+const BTN_VARIANT = { Primary: "btn--primary", Secondary: "btn--secondary", Tertiary: "btn--tertiary" };
+
+/**
+ * Button (16:163).
+ * variant: "Primary" | "Secondary" | "Tertiary"; size: "Medium" | "Small" | "Tiny".
+ * State (Hover, Pressed, Focus) comes from CSS; Disabled = `disabled`.
+ * `caps` uppercases the label (the site's section buttons). With `href` it renders a link.
+ */
+export function Button({ variant = "Primary", size = "Medium", href, caps = false, disabled = false, className, children, ...rest }) {
+  const cls = cx("btn", BTN_VARIANT[variant], BTN_SIZE[size], caps && "btn--caps", className);
+  if (href && !disabled) return <DSLink className={cls} href={href} {...rest}>{children}</DSLink>;
+  return <button type="button" className={cls} disabled={disabled} {...rest}>{children}</button>;
+}
+
+export function ArrowRight({ size = 16 }) {
+  return (
+    <svg className="icon-arrow" width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8H13M9 12L13 8L9 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const LINK_SIZE = { Medium: "action-link--md", Small: "action-link--sm", Tiny: "action-link--xs" };
+const ICON_SIZE = { Medium: 16, Small: 14, Tiny: 12 };
+
+/**
+ * Action link (101:3426).
+ * variant: "Primary" | "Secondary" | "Tertiary"; size: "Medium" | "Small" | "Tiny";
+ * selected: true / false for nav-style links (State=Selected / Unselected), undefined otherwise;
+ * trailingIcon: the arrow (Figma "Trailing icon").
+ */
+export function ActionLink({ variant = "Primary", size = "Medium", selected, trailingIcon = false, href, className, children, ...rest }) {
+  const cls = cx("action-link", `action-link--${variant.toLowerCase()}`, LINK_SIZE[size],
+    selected === true && "is-selected", selected === false && "is-unselected", className);
+  return (
+    <DSLink className={cls} href={href} aria-current={selected ? "page" : undefined} {...rest}>
+      {children}{trailingIcon && <ArrowRight size={ICON_SIZE[size]} />}
+    </DSLink>
+  );
+}
+
+/**
+ * Language switcher (6:7): Tiny buttons, the current language as Primary.
+ * languages: [{ code, href, current }]
+ */
+export function LanguageSwitcher({ languages, label, className = "lang" }) {
+  return (
+    <ul className={className} aria-label={label}>
+      {languages.map((l) => (
+        <li key={l.code}>
+          <DSLink href={l.href} hrefLang={l.code} lang={l.code} aria-current={l.current ? "true" : undefined}>{l.code.toUpperCase()}</DSLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** label (37:4233), e.g. "Away". */
+export function Label({ children }) {
+  return <span className="tag">{children}</span>;
+}
+
+/** Divider (22:178) */
+export function Divider() {
+  return <hr className="divider" />;
+}
+
+/**
+ * dash-ornament (14:355) before a text: renders the text with the dash in front.
+ * tone: "yellow" (default) | "red"; wide adds the 12px gap used by eyebrows.
+ */
+export function Dashed({ as: Tag = "p", style, tone = "yellow", wide = false, long = false, className, children, ...rest }) {
+  return (
+    <Tag className={cx(style && textStyleClass(style), "dash", wide && "dash--wide", long && "dash--long", tone === "red" && "dash--red", className)} {...rest}>
+      {children}
+    </Tag>
+  );
+}
+
+/** Overline/Eyebrow with the dash, the most common pairing. */
+export function Eyebrow({ as = "p", className, children, ...rest }) {
+  return <Dashed as={as} style="Overline/Eyebrow" wide className={className} {...rest}>{children}</Dashed>;
+}
+
+/** back-nav (123:639) */
+export function BackNav({ href, children }) {
+  return (
+    <DSLink className="back-nav" href={href}>
+      <img src="/assets/back-arrow.svg" width="14" height="14" alt="" />{children}
+    </DSLink>
+  );
+}
+
+/** icon (114:4759), the captain's armband. size: "Small" (20x44) | "Large" (36x80). */
+export function CaptainIcon({ size = "Small", className, label }) {
+  const [w, h] = size === "Large" ? [36, 80] : [20, 44];
+  return <img className={className} src="/assets/captain-card.svg" width={w} height={h} alt={label} />;
+}

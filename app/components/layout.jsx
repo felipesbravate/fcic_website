@@ -1,84 +1,54 @@
-// Page frame: top nav, page hero, footer and the team switch.
+// Site frame built from DS components: Top-nav, Footer, page hero, team switch.
+// The DS components are data-free; this file feeds them the site's routes and copy.
 import { createContext, useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { LANGS, pagePath } from "../routes-meta.js";
 import { useLang, useT } from "../i18n/index.js";
 import { CONTACT, SPONSORS } from "../content/club.js";
+import { Eyebrow, Footer as DSFooter, LinkProvider, TopNav as DSTopNav } from "../ds/index.js";
+
+export { Eyebrow };
 
 const NAV = ["home", "matches", "standings", "squad", "history", "classics", "tour"];
+
+/** Router link for the DS (internal paths only; the DS renders <a> for the rest). */
+function RouterLink({ href, ...rest }) {
+  return <Link to={href} prefetch="intent" {...rest} />;
+}
+
+export function DSRouterProvider({ children }) {
+  return <LinkProvider component={RouterLink}>{children}</LinkProvider>;
+}
 
 export function TopNav({ page, current = page, param }) {
   const lang = useLang();
   const t = useT();
   return (
-    <nav className="topnav" aria-label={t.mainNav}>
-      <Link className="brand" to={pagePath("home", lang)}>
-        <img src="/assets/crest.svg" width="41" height="48" alt="" />
-        <span className="brand__text">
-          <span className="brand__name">FC Independent</span>
-          <span className="brand__sub">de Catalunya</span>
-        </span>
-      </Link>
-
-      <div className="topnav__right">
-        <ul className="topnav__links">
-          {NAV.map((key) => (
-            <li key={key}>
-              <Link to={pagePath(key, lang)} prefetch="intent" aria-current={key === current ? "page" : undefined}>
-                {t.nav[key]}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <ul className="lang" aria-label={t.langNav}>
-          {LANGS.map((l) => (
-            <li key={l}>
-              <Link to={pagePath(page, l, param)} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
-                {l.toUpperCase()}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
+    <DSTopNav
+      homeHref={pagePath("home", lang)}
+      links={NAV.map((key) => ({ key, label: t.nav[key], href: pagePath(key, lang) }))}
+      active={current}
+      languages={LANGS.map((l) => ({ code: l, href: pagePath(page, l, param), current: l === lang }))}
+      navLabel={t.mainNav}
+      langLabel={t.langNav}
+    />
   );
 }
 
 export function Footer() {
   const t = useT();
   return (
-    <footer className="footer">
-      <div className="sponsors">
-        <p className="sponsors__label">{t.sponsors}</p>
-        <ul className="sponsors__list">
-          {SPONSORS.map((s) => {
-            const img = <img src={s.logo} width={s.width} height={s.height} alt={s.url ? "" : s.name} />;
-            return (
-              <li key={s.name}>
-                {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener sponsored" aria-label={`${s.name} ${t.newTab}`}>{img}</a>
-                ) : img}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <hr className="divider" />
-
-      <div className="signature">
-        <div className="signature__club">
-          <img src="/assets/crest-mono.svg" width="34" height="40" alt="" />
-          <p className="t-body-m">Futbol Club Independent de Catalunya. Amunt Independent!</p>
-        </div>
-        <ul className="signature__links">
-          <li><a href={`mailto:${CONTACT.info}`}>{CONTACT.info}</a></li>
-          <li><a href={`mailto:${CONTACT.birra}`}>{CONTACT.birra}</a></li>
-          <li><a href={CONTACT.instagram}>Instagram</a></li>
-        </ul>
-      </div>
-    </footer>
+    <DSFooter
+      sponsorsLabel={t.sponsors}
+      sponsors={SPONSORS}
+      newTabText={t.newTab}
+      signature="Futbol Club Independent de Catalunya. Amunt Independent!"
+      contacts={[
+        { label: CONTACT.info, href: `mailto:${CONTACT.info}` },
+        { label: CONTACT.birra, href: `mailto:${CONTACT.birra}` },
+        { label: "Instagram", href: CONTACT.instagram, trailingIcon: true },
+      ]}
+    />
   );
 }
 
@@ -152,10 +122,6 @@ export function PageHero({ page, current = page, eyebrow, title, aside, classNam
       </div>
     </header>
   );
-}
-
-export function Eyebrow({ children, className = "" }) {
-  return <p className={`t-overline-eyebrow dash dash--wide ${className}`.trim()}>{children}</p>;
 }
 
 /** Eyebrow + Heading/L title, as used by most sections. */

@@ -1,5 +1,5 @@
-/* FCIC Home. Mobile-first: base styles are for phones, wider layouts in the
-   media queries. Tokens live in tokens.css. Component names follow the
+/* FCIC site styles. Mobile-first: base styles are for phones, wider layouts in
+   the media queries. Tokens and text styles: app/ds/tokens/tokens.css. Component names follow the
    Figma design system (Button, Match card, results-card, standing-card...). */
 
 /* ---------- Reset and base ---------- */
@@ -35,33 +35,13 @@ body {
 
 .accent { color: var(--color-text-accent); }
 
-/* ---------- Text styles (Figma names) ---------- */
-.t-display-l, .t-display-m, .t-heading-xl, .t-heading-l, .t-heading-m, .t-heading-s {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+/* ---------- Text styles ----------
+   The .t-* classes are generated from Figma in app/ds/tokens/tokens.css.
+   Site-only effects (used in "FCIC new site", not in the DS file): */
+:root {
+  --effect-title-shadow: 0 0 188px rgba(244, 234, 18, 0.45);
+  --effect-rank-glow: 0 0 40px rgba(244, 234, 18, 0.35);
 }
-.t-display-l  { font-size: 72px; line-height: 72px; }
-.t-display-m  { font-size: 52px; line-height: 48px; }
-.t-heading-xl { font-size: 44px; line-height: 40px; }
-.t-heading-l  { font-size: 36px; line-height: 32px; }
-.t-heading-m  { font-size: 28px; line-height: 28px; }
-.t-heading-s  { font-size: 20px; line-height: 20px; }
-
-.t-body-m     { font-size: 14px; line-height: 18px; letter-spacing: 0.8px; font-weight: 400; }
-.t-body-m-b   { font-size: 14px; line-height: 18px; letter-spacing: 0.8px; font-weight: 600; }
-.t-body-s     { font-size: 12px; line-height: 16px; letter-spacing: 0; font-weight: 400; }
-.t-body-s-b   { font-size: 12px; line-height: 16px; letter-spacing: 0; font-weight: 600; }
-.t-label-l    { font-size: 16px; line-height: 20px; letter-spacing: 1.2px; font-weight: 600; }
-.t-label-m    { font-size: 14px; line-height: 18px; letter-spacing: 0.8px; font-weight: 700; }
-.t-label-s    { font-size: 12px; line-height: 16px; letter-spacing: 0.8px; font-weight: 600; }
-.t-label-xs   { font-size: 10px; line-height: 10px; letter-spacing: 0.6px; font-weight: 600; } /* Label/Tiny */
-.t-overline-eyebrow { font-size: 12px; line-height: 16px; letter-spacing: 0.32em; font-weight: 600; text-transform: uppercase; }
-.t-overline-meta    { font-size: 12px; line-height: 16px; letter-spacing: 0.26em; font-weight: 600; text-transform: uppercase; }
-.t-overline-nav     { font-size: 12px; line-height: 16px; letter-spacing: 0.14em; font-weight: 700; text-transform: uppercase; }
-.t-overline-tiny    { font-size: 10px; line-height: normal; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; }
 
 /* Phones: scale the big display styles down */
 @media (max-width: 767px) {

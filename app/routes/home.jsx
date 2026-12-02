@@ -6,6 +6,7 @@ import { pagePath } from "../routes-meta.js";
 import { useLang, useT } from "../i18n/index.js";
 import { CONTACT } from "../content/club.js";
 import { Eyebrow, PageShell, SectionTitle, TopNav } from "../components/layout.jsx";
+import { LaNostraBirra } from "../ds/index.js";
 import { AllMatchesButton, DataNotice, MatchCard, ResultCard, StandingCard } from "../components/matches.jsx";
 
 const load = async () => {
@@ -111,7 +112,7 @@ export default function Home() {
             </Link>
             {/* No beer page yet: the tile leads to the beer section of History. */}
             <Link className="tile tile--beer" to={`${pagePath("history", lang)}#birra`}>
-              <img className="tile__logo" src="/assets/la-nostra-birra.svg" width="142" height="160" alt="" />
+              <LaNostraBirra className="tile__logo" />
               <span className="tile__text">
                 <span className="t-overline-meta dash dash--red">{h.beerMeta}</span>
                 <span className="t-heading-l">La Nostra Birra</span>
