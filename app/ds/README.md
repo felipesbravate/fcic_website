@@ -85,12 +85,11 @@ team switch, position card, tiles, timeline, trips...) stay in
 7. standing-card "6 points of 24" is Label/Small, was Body/Small/Bold.
 8. League table: FCIC's points are Heading/S, were 16px Archivo.
 9. results-row Away: the home side (opponent) is text/tertiary, was secondary.
-10. card-teams and results-row crests sit in a 24x20 box (BIFL team instance size), were 24x28 / 28x28 / 24x24.
+10. Team crests are 24px everywhere (Felipe, 2 Dec 2026), in card-teams, results-row, results-card, table-row and standing-item.
 11. Veterans now show AEC84 crests everywhere crests appear (prototype had none), and FCIC's crest next to its name in the veterans cards.
 12. Teams without a crest show the Generic shield in tables and lists, so names stay aligned.
 13. text/disabled is lavender/500 (#7376ab), was lavender/400. New tokens: lavender/500, text/accent-hover, text/accent-pressed, surface/light, Gradient/Card scrim, Shadow/Player name, and text styles Display/Giant, Display/XL, Heading/XS, Body/XLarge, Body/Large.
 14. Button Tiny is 24px high (size/control-xs), was 22px.
 
-Kept from the prototype although the DS components don't show them: crests in the
-league table, the home mini-table and the results-card list (Figma's table-row,
-standing-item and results-card list have names only).
+Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card list
+show the team crest before the name, although the Figma components have names only.

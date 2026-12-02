@@ -31,7 +31,8 @@ export function TableHeader({ columns }) {
 
 /**
  * table-row. Figma props: Type ("Regular" | "FCIC"), Position, Team, Points, Played,
- * Won, Drawn, Lost, Goal difference, Goals. team: name, or { name, crest }.
+ * Won, Drawn, Lost, Goal difference, Goals. team: name, or { name, crest }; the 24px crest
+ * before the name is a site addition (Felipe, 2 Dec 2026) not drawn in Figma yet.
  */
 export function TableRow({ type = "Regular", position, team, points, played, won, drawn, lost, goalDifference, goals }) {
   if (typeof team === "string") team = { name: team, crest: null };
@@ -50,7 +51,7 @@ export function TableRow({ type = "Regular", position, team, points, played, won
   );
 }
 
-/** standing-item. type: "Default" | "FCIC". */
+/** standing-item. type: "Default" | "FCIC". team: { name, crest } (crest 24px, not in Figma yet). */
 export function StandingItem({ type = "Default", pos, team, points }) {
   const us = type === "FCIC";
   return (

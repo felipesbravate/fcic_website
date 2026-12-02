@@ -204,7 +204,7 @@ body {
 .match-card__head .league { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 .match-card__teams { display: flex; flex-direction: column; gap: var(--spacing-xs); }
 .match-card__team { display: flex; align-items: center; gap: var(--spacing-sm); }
-.match-card__team img, .match-card__team .crest-generic { width: 24px; height: 20px; object-fit: contain; flex: none; } /* BIFL team, 24x20 */
+.match-card__team img, .match-card__team .crest-generic { width: 24px; height: 24px; object-fit: contain; flex: none; } /* team crests: 24px (Felipe, 2 Dec 2026) */
 .match-card__team--away .t-heading-s { color: var(--color-text-secondary); }
 
 
@@ -787,13 +787,13 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* Opponent crests (BIFL first team), 96px WebP shown at 20px */
-.team-crest { width: 20px; height: 20px; object-fit: contain; flex: none; display: inline-block; vertical-align: middle; }
+.team-crest { width: 24px; height: 24px; object-fit: contain; flex: none; display: inline-block; vertical-align: middle; } /* team crests: 24px */
 .results-row__home, .results-row__away { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; }
 .results-row__home { justify-content: flex-end; }
 .team-cell { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
 
 .scoreline dt { display: flex; align-items: center; gap: var(--spacing-xs); }
-@media (min-width: 900px) { .results-row .team-crest { width: 24px; height: 20px; } .results-row__home, .results-row__away { gap: var(--spacing-sm); } }
+@media (min-width: 900px) { .results-row__home, .results-row__away { gap: var(--spacing-sm); } }
 .table-mini li > span:nth-child(2) { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; }
 
 /* Player card info (Figma 42:5140): number in its own column so the name AND the country line

@@ -17,7 +17,7 @@ export function League({ league, width, height, className }) {
  * BIFL team (19:173) and AEC84 team (131:650): a team crest, or the Generic
  * shield when the team has none (the "Generic" variant). `generic={false}` shows nothing instead.
  */
-export function TeamLogo({ src, size = 20, className = "team-crest", generic = true }) {
+export function TeamLogo({ src, size = 24, className = "team-crest", generic = true }) {
   if (src) return <img className={className} src={src} width={size} height={size} alt="" />;
   return generic ? <GenericCrest className={`${className} crest-generic`} /> : null;
 }
