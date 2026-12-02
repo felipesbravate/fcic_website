@@ -101,4 +101,4 @@ the list's 10px gap.
 
 ### results-row update (2 Dec 2026)
 
-Scorers sit under the score as one Overline/Tiny line in text/tertiary ("Goals: Cesar R ×2 · Candy"), 11px below the result and centred on it; rows with scorers are 84px, rows without stay 76px; content is top-aligned. From 1440px the home side is 375px and the away side fills, as in Figma; on narrower screens both sides stay equal so names don't get squeezed. On phones the scorers line sits under the result in the flow.
+Scorers sit under the score as one Overline/Tiny line in text/tertiary ("Goals: Cesar R ×2 · Candy"), 11px below the result and centred on it; every row is 84px with the content centred vertically (Felipe, 2 Dec 2026). From 1440px the home side is 375px and the away side fills, as in Figma; on narrower screens both sides stay equal so names don't get squeezed. On phones the scorers line sits under the result in the flow.
