@@ -38,7 +38,7 @@ export function TableRow({ type = "Regular", position, team, points, played, won
   return (
     <tr className={type === "FCIC" ? "is-us" : undefined}>
       <td>{position}</td>
-      <th scope="row"><span className="team-cell"><TeamLogo src={team.crest} />{team.name}</span></th>
+      <th scope="row"><span className="team-cell"><TeamLogo src={team.crest} /><span className="team-cell__name" title={team.name}>{team.name}</span></span></th>
       <td>{points}</td>
       <td>{played}</td>
       <td>{won}</td>
