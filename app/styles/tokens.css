@@ -1,0 +1,146 @@
+/* FCIC design tokens, mirrored 1:1 from the Figma "Independent Design System"
+   file (variables + styles, checked 27 Nov 2026). Names follow Figma:
+   Color/surface/page -> --color-surface-page, spacing/md -> --spacing-md.
+   Text styles live in styles.css as .t-* classes with the same names. */
+:root {
+  /* ---------- Primitives (Figma collection "Primitives") ---------- */
+  --navy-950: #07081c;
+  --navy-900: #0a0b24;
+  --navy-850: #0e0f33;
+  --navy-800: #111243;
+  --navy-750: #171850;
+  --navy-700: #1c1d5c;
+  --navy-650: #252670;
+  --navy-600: #292b77;
+  --navy-500: #2e3088;
+  --navy-400: #3b3da8;
+  --navy-300: #3a3c78;
+  --lavender-100: #e2e3fa;
+  --lavender-200: #c8caf0;
+  --lavender-300: #a9acd9;
+  --lavender-400: #8c8fc4;
+  --yellow-200: #fffba8;
+  --yellow-400: #f7f059;
+  --yellow-500: #f4ea12;
+  --yellow-600: #e2c70e;
+  --red-400: #ff4a50;
+  --red-500: #ed1c24;
+  --red-600: #c8141b;
+  --green-400: #4be39a;
+  --green-500: #1dc973;
+  --green-600: #14a35c;
+  --neutral-white: #ffffff;
+  --neutral-black: #000000;
+  --alpha-white-4: rgba(255, 255, 255, 0.04);
+  --alpha-white-8: rgba(255, 255, 255, 0.08);
+  --alpha-white-12: rgba(255, 255, 255, 0.12);
+  --alpha-white-16: rgba(255, 255, 255, 0.16);
+  --alpha-white-22: rgba(255, 255, 255, 0.22);
+  --alpha-yellow-8: rgba(244, 234, 18, 0.08);
+  --alpha-yellow-20: rgba(244, 234, 18, 0.2);
+  --alpha-yellow-50: rgba(244, 234, 18, 0.5);
+  --alpha-navy-850-82: rgba(14, 15, 51, 0.82);
+  --alpha-green-12: rgba(29, 201, 115, 0.12);
+  --alpha-green-50: rgba(29, 201, 115, 0.5);
+
+  /* ---------- Color (semantic, aliases only) ---------- */
+  --color-surface-page: var(--navy-900);
+  --color-surface-sunken: var(--navy-950);
+  --color-surface-raised: var(--navy-850);
+  --color-surface-elevated: var(--navy-800);
+  --color-surface-brand: var(--navy-600);
+  --color-surface-glass: var(--alpha-white-4);
+  --color-surface-glass-strong: var(--alpha-white-8);
+  --color-surface-header: var(--alpha-navy-850-82);
+  --color-surface-muted: var(--navy-300);
+  --color-surface-accent: var(--yellow-500);
+  --color-surface-accent-hover: var(--yellow-400);
+  --color-surface-accent-pressed: var(--yellow-600);
+  --color-surface-accent-subtle: var(--alpha-yellow-8);
+  --color-surface-accent-subtle-pressed: var(--alpha-yellow-20);
+  --color-surface-disabled: var(--alpha-white-8);
+  --color-surface-positive: var(--green-600);
+  --color-surface-positive-subtle: var(--alpha-green-12);
+  --color-surface-negative: var(--red-600);
+
+  --color-text-primary: var(--neutral-white);
+  --color-text-body: var(--lavender-100);
+  --color-text-secondary: var(--lavender-200);
+  --color-text-tertiary: var(--lavender-300);
+  --color-text-placeholder: var(--lavender-400);
+  --color-text-disabled: var(--lavender-400);
+  --color-text-accent: var(--yellow-500);
+  --color-text-on-accent: var(--navy-900);
+  --color-text-positive: var(--green-400);
+  --color-text-on-positive: var(--navy-900);
+  --color-text-negative: var(--red-400);
+
+  --color-border-subtle: var(--alpha-white-8);
+  --color-border-default: var(--alpha-white-12);
+  --color-border-strong: var(--alpha-white-22);
+  --color-border-accent: var(--alpha-yellow-50);
+  --color-border-accent-strong: var(--yellow-500);
+  --color-border-focus: var(--neutral-white);
+  --color-border-positive: var(--alpha-green-50);
+
+  --color-brand-blue: var(--navy-600);
+  --color-brand-yellow: var(--yellow-500);
+  --color-brand-red: var(--red-500);
+  --color-brand-white: var(--neutral-white);
+
+  /* ---------- Spacing and radius (4px unit) ---------- */
+  --spacing-none: 0;
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 40px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 64px;
+  --spacing-6xl: 96px;
+  --spacing-7xl: 120px;
+
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+
+  --size-control-xs: 24px;
+  --size-control-sm: 32px;
+  --size-control-md: 40px;
+
+  /* ---------- Typography ---------- */
+  /* Figma font/display = Archivo Black, loaded from Google Fonts as its own
+     family (Archivo 900 has narrower spaces, which broke wrapping). */
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Archivo", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-stretch: 100%;
+
+  /* ---------- Effect styles ---------- */
+  --effect-glass-card: blur(5px);                       /* Glass/Card: background blur 10 */
+  --effect-glow-accent: 0 0 28px rgba(244, 234, 18, 0.5); /* Glow/Accent: drop shadow r28 */
+  --effect-title-shadow: 0 0 188px rgba(244, 234, 18, 0.45); /* "Title shadow" (only in the site file) */
+  --effect-rank-glow: 0 0 40px rgba(244, 234, 18, 0.35);
+
+  /* ---------- Paint styles ---------- */
+  --gradient-hero: linear-gradient(180deg, var(--navy-600) 0%, var(--navy-750) 60%, var(--navy-900) 100%);
+  --gradient-card: linear-gradient(180deg, var(--navy-500), var(--navy-800));
+  --gradient-card-deep: linear-gradient(180deg, var(--navy-650), var(--navy-850));
+  --gradient-tile: linear-gradient(180deg, var(--navy-700), var(--navy-900));
+  --gradient-brand-button: linear-gradient(180deg, var(--navy-400), var(--navy-600));
+  --gradient-accent: linear-gradient(180deg, var(--yellow-500), var(--yellow-600));
+  --gradient-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  --gradient-accent-glass: linear-gradient(90deg, rgba(244, 234, 18, 0.28), rgba(244, 234, 18, 0.04));
+  --light-floodlight: radial-gradient(closest-side, var(--yellow-200), rgba(255, 251, 168, 0) 70%);
+  --light-white-glow: radial-gradient(closest-side, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 60%);
+  --light-yellow-glow: radial-gradient(closest-side, rgba(244, 234, 18, 0.22), rgba(244, 234, 18, 0) 60%);
+  --light-red-glow: radial-gradient(closest-side, rgba(237, 28, 36, 0.4), rgba(237, 28, 36, 0) 62%);
+}

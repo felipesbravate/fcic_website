@@ -1,0 +1,6 @@
+/* Additions for states the prototype didn't need: data notices and the
+   not-found page. Everything else lives in styles.css, unchanged from the
+   approved prototype. */
+.data-notice { color: var(--color-text-tertiary); }
+.data-notice a { color: var(--color-text-accent); text-decoration: underline; }
+.empty-note { color: var(--color-text-secondary); font-size: 17px; line-height: 28px; }

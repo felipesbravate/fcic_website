@@ -1,0 +1,732 @@
+{
+  "updatedAt": "2026-12-02T10:35:00.000Z",
+  "note": "Re-checked 2 Dec 2026 10:35 UTC by hand (cloud fetcher is blocked): AEC84 via Felipe's Chrome, BIFL via web reader on 1 Dec. AEC84 now shows the 29 Nov result (V. Hospitalense B 2–3) and a 10-matchday table. Scorers for that game come from Felipe (manual-results.json).",
+  "teams": {
+    "primerEquip": {
+      "league": "BIFL",
+      "competition": "Fase 1 · Group B",
+      "season": "2026-27",
+      "table": [
+        {
+          "pos": 1,
+          "team": "Lokomotiv Karamba",
+          "form": [
+            "W",
+            "D",
+            "D",
+            "W",
+            "W"
+          ],
+          "played": 7,
+          "won": 5,
+          "drawn": 2,
+          "lost": 0,
+          "gd": 13,
+          "points": 17,
+          "isUs": false,
+          "gf": 20,
+          "ga": 7
+        },
+        {
+          "pos": 2,
+          "team": "Pobail Nua",
+          "form": [
+            "D",
+            "W",
+            "W",
+            "L",
+            "W"
+          ],
+          "played": 7,
+          "won": 5,
+          "drawn": 1,
+          "lost": 1,
+          "gd": 11,
+          "points": 16,
+          "isUs": false,
+          "gf": 20,
+          "ga": 9
+        },
+        {
+          "pos": 3,
+          "team": "FC Lusitanos BCN",
+          "form": [
+            "D",
+            "D",
+            "W",
+            "W",
+            "W"
+          ],
+          "played": 7,
+          "won": 4,
+          "drawn": 3,
+          "lost": 0,
+          "gd": 10,
+          "points": 15,
+          "isUs": false,
+          "gf": 22,
+          "ga": 12
+        },
+        {
+          "pos": 4,
+          "team": "Interbcn",
+          "form": [
+            "L",
+            "W",
+            "D",
+            "W",
+            "W"
+          ],
+          "played": 7,
+          "won": 4,
+          "drawn": 1,
+          "lost": 2,
+          "gd": 11,
+          "points": 13,
+          "isUs": false,
+          "gf": 28,
+          "ga": 17
+        },
+        {
+          "pos": 5,
+          "team": "Black Sheep",
+          "form": [
+            "W",
+            "D",
+            "L",
+            "L",
+            "W"
+          ],
+          "played": 8,
+          "won": 4,
+          "drawn": 1,
+          "lost": 3,
+          "gd": -1,
+          "points": 13,
+          "isUs": false,
+          "gf": 21,
+          "ga": 22
+        },
+        {
+          "pos": 6,
+          "team": "Sporting Club Barcelona",
+          "form": [
+            "L",
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "played": 7,
+          "won": 3,
+          "drawn": 1,
+          "lost": 3,
+          "gd": 0,
+          "points": 10,
+          "isUs": false,
+          "gf": 10,
+          "ga": 10
+        },
+        {
+          "pos": 7,
+          "team": "Real Sitges FC",
+          "form": [
+            "D",
+            "L",
+            "W",
+            "D",
+            "L"
+          ],
+          "played": 7,
+          "won": 2,
+          "drawn": 3,
+          "lost": 2,
+          "gd": 1,
+          "points": 9,
+          "isUs": false,
+          "gf": 16,
+          "ga": 15
+        },
+        {
+          "pos": 8,
+          "team": "FCIC",
+          "form": [
+            "L",
+            "L",
+            "L",
+            "W",
+            "W"
+          ],
+          "played": 8,
+          "won": 2,
+          "drawn": 0,
+          "lost": 6,
+          "gd": -20,
+          "points": 6,
+          "isUs": true,
+          "gf": 12,
+          "ga": 32
+        },
+        {
+          "pos": 9,
+          "team": "Calcio Andino",
+          "form": [
+            "W",
+            "L",
+            "L",
+            "L",
+            "L"
+          ],
+          "played": 7,
+          "won": 1,
+          "drawn": 2,
+          "lost": 4,
+          "gd": -16,
+          "points": 5,
+          "isUs": false,
+          "gf": 10,
+          "ga": 26
+        },
+        {
+          "pos": 10,
+          "team": "Deportivo Venezuela FC",
+          "form": [
+            "L",
+            "L",
+            "L",
+            "L",
+            "L"
+          ],
+          "played": 9,
+          "won": 0,
+          "drawn": 0,
+          "lost": 9,
+          "gd": -9,
+          "points": 0,
+          "isUs": false,
+          "gf": 0,
+          "ga": 9
+        }
+      ],
+      "otherTables": [],
+      "lastResults": [
+        {
+          "date": "2026-12-12",
+          "dateText": "12 Dec",
+          "time": "00:00",
+          "opponent": "Deportivo Venezuela FC",
+          "competition": "Fase 1",
+          "venue": null,
+          "played": true,
+          "score": "1–0",
+          "outcome": "W"
+        },
+        {
+          "date": "2026-11-28",
+          "dateText": "28 Nov",
+          "time": "21:00",
+          "opponent": "Calcio Andino",
+          "competition": "Fase 1",
+          "venue": "Montañesa",
+          "played": true,
+          "score": "3–1",
+          "outcome": "W"
+        },
+        {
+          "date": "2026-11-14",
+          "dateText": "14 Nov",
+          "time": "20:15",
+          "opponent": "FC Lusitanos BCN",
+          "competition": "Fase 1",
+          "venue": "Camp de l'Àliga",
+          "played": true,
+          "score": "1–5",
+          "outcome": "L"
+        },
+        {
+          "date": "2026-11-07",
+          "dateText": "7 Nov",
+          "time": "19:15",
+          "opponent": "Sporting Club Barcelona",
+          "competition": "Fase 1",
+          "venue": "Montañesa",
+          "played": true,
+          "score": "2–3",
+          "outcome": "L"
+        },
+        {
+          "date": "2026-10-31",
+          "dateText": "31 Oct",
+          "time": "16:00",
+          "opponent": "Lokomotiv Karamba",
+          "competition": "Fase 1",
+          "venue": "Sant Andreu",
+          "played": true,
+          "score": "1–6",
+          "outcome": "L"
+        },
+        {
+          "date": "2026-10-24",
+          "dateText": "24 Oct",
+          "time": "14:15",
+          "opponent": "Black Sheep",
+          "competition": "Fase 1",
+          "venue": "Sant Martí",
+          "played": true,
+          "score": "0–3",
+          "outcome": "L"
+        },
+        {
+          "date": "2026-10-17",
+          "dateText": "17 Oct",
+          "time": "15:00",
+          "opponent": "Real Sitges FC",
+          "competition": "Fase 1",
+          "venue": "Sitges",
+          "played": true,
+          "score": "2–4",
+          "outcome": "L"
+        },
+        {
+          "date": "2026-10-03",
+          "dateText": "3 Oct",
+          "time": "14:00",
+          "opponent": "Interbcn",
+          "competition": "Fase 1",
+          "venue": "Sant Andreu",
+          "played": true,
+          "score": "2–10",
+          "outcome": "L"
+        }
+      ],
+      "nextMatches": [
+        {
+          "date": "2026-12-19",
+          "dateText": "19 Dec",
+          "time": "14:00",
+          "opponent": "Pobail Nua",
+          "competition": "Fase 1",
+          "venue": "Sant Andreu",
+          "played": false,
+          "score": null,
+          "outcome": null
+        },
+        {
+          "date": "2027-01-09",
+          "dateText": "9 Jan",
+          "time": "14:00",
+          "opponent": "Buena Futbol SC CeleBreak",
+          "competition": "Cup",
+          "venue": "Sant Martí",
+          "played": false,
+          "score": null,
+          "outcome": null
+        },
+        {
+          "date": "2027-01-23",
+          "dateText": "23 Jan",
+          "time": "20:00",
+          "opponent": "AFC Gracia",
+          "competition": "Cup",
+          "venue": "Camp de l'Àliga",
+          "played": false,
+          "score": null,
+          "outcome": null
+        },
+        {
+          "date": "2027-01-30",
+          "dateText": "30 Jan",
+          "time": "19:15",
+          "opponent": "Branca FC",
+          "competition": "Cup",
+          "venue": "Montañesa",
+          "played": false,
+          "score": null,
+          "outcome": null
+        },
+        {
+          "date": "2027-02-06",
+          "dateText": "6 Feb",
+          "time": "21:00",
+          "opponent": "Pobail Nua",
+          "competition": "Cup",
+          "venue": "Montañesa",
+          "played": false,
+          "score": null,
+          "outcome": null
+        }
+      ],
+      "links": {
+        "team": "https://www.bifl.es/en/team/fcic",
+        "results": "https://www.bifl.es/en/2026-27/results"
+      },
+      "fetchedAt": "2026-12-01T22:35:00.000Z",
+      "ok": true
+    },
+    "veterans": {
+      "league": "AEC84",
+      "competition": "PREFERENTE 2DOMINGO",
+      "table": [
+        {
+          "pos": 1,
+          "team": "v.guineueta",
+          "points": 24,
+          "played": 10,
+          "won": 7,
+          "drawn": 3,
+          "lost": 0,
+          "gf": 29,
+          "ga": 12,
+          "gd": 17,
+          "isUs": false
+        },
+        {
+          "pos": 2,
+          "team": "pªbarcelonista cervello",
+          "points": 23,
+          "played": 10,
+          "won": 7,
+          "drawn": 2,
+          "lost": 1,
+          "gf": 31,
+          "ga": 11,
+          "gd": 20,
+          "isUs": false
+        },
+        {
+          "pos": 3,
+          "team": "fc.independent catalunya",
+          "points": 21,
+          "played": 10,
+          "won": 6,
+          "drawn": 3,
+          "lost": 1,
+          "gf": 28,
+          "ga": 20,
+          "gd": 8,
+          "isUs": true
+        },
+        {
+          "pos": 4,
+          "team": "bellavista milan",
+          "points": 20,
+          "played": 10,
+          "won": 6,
+          "drawn": 2,
+          "lost": 2,
+          "gf": 33,
+          "ga": 20,
+          "gd": 13,
+          "isUs": false
+        },
+        {
+          "pos": 5,
+          "team": "v.montcada",
+          "points": 18,
+          "played": 10,
+          "won": 4,
+          "drawn": 6,
+          "lost": 0,
+          "gf": 36,
+          "ga": 16,
+          "gd": 20,
+          "isUs": false
+        },
+        {
+          "pos": 6,
+          "team": "v.can llong B",
+          "points": 18,
+          "played": 10,
+          "won": 5,
+          "drawn": 3,
+          "lost": 2,
+          "gf": 32,
+          "ga": 20,
+          "gd": 12,
+          "isUs": false
+        },
+        {
+          "pos": 7,
+          "team": "ud.eurobetis bdn",
+          "points": 17,
+          "played": 8,
+          "won": 5,
+          "drawn": 2,
+          "lost": 1,
+          "gf": 20,
+          "ga": 8,
+          "gd": 12,
+          "isUs": false
+        },
+        {
+          "pos": 8,
+          "team": "v.gladiador",
+          "points": 17,
+          "played": 10,
+          "won": 5,
+          "drawn": 2,
+          "lost": 3,
+          "gf": 30,
+          "ga": 27,
+          "gd": 3,
+          "isUs": false
+        },
+        {
+          "pos": 9,
+          "team": "atº valles",
+          "points": 16,
+          "played": 9,
+          "won": 5,
+          "drawn": 1,
+          "lost": 3,
+          "gf": 29,
+          "ga": 20,
+          "gd": 9,
+          "isUs": false
+        },
+        {
+          "pos": 10,
+          "team": "trinidad-palamos",
+          "points": 15,
+          "played": 10,
+          "won": 4,
+          "drawn": 3,
+          "lost": 3,
+          "gf": 24,
+          "ga": 18,
+          "gd": 6,
+          "isUs": false
+        },
+        {
+          "pos": 11,
+          "team": "ytbs sant roc mar",
+          "points": 14,
+          "played": 10,
+          "won": 3,
+          "drawn": 5,
+          "lost": 2,
+          "gf": 19,
+          "ga": 16,
+          "gd": 3,
+          "isUs": false
+        },
+        {
+          "pos": 12,
+          "team": "ud.lourdes a",
+          "points": 11,
+          "played": 10,
+          "won": 3,
+          "drawn": 2,
+          "lost": 5,
+          "gf": 23,
+          "ga": 29,
+          "gd": -6,
+          "isUs": false
+        },
+        {
+          "pos": 13,
+          "team": "v.hospitalense b",
+          "points": 10,
+          "played": 10,
+          "won": 3,
+          "drawn": 1,
+          "lost": 6,
+          "gf": 23,
+          "ga": 27,
+          "gd": -4,
+          "isUs": false
+        },
+        {
+          "pos": 14,
+          "team": "c.e.lliça dámunt",
+          "points": 9,
+          "played": 10,
+          "won": 2,
+          "drawn": 3,
+          "lost": 5,
+          "gf": 28,
+          "ga": 30,
+          "gd": -2,
+          "isUs": false
+        },
+        {
+          "pos": 15,
+          "team": "ud.andalucia",
+          "points": 6,
+          "played": 10,
+          "won": 2,
+          "drawn": 0,
+          "lost": 8,
+          "gf": 17,
+          "ga": 39,
+          "gd": -22,
+          "isUs": false
+        },
+        {
+          "pos": 16,
+          "team": "v.sistrell",
+          "points": 6,
+          "played": 10,
+          "won": 2,
+          "drawn": 0,
+          "lost": 8,
+          "gf": 17,
+          "ga": 40,
+          "gd": -23,
+          "isUs": false
+        },
+        {
+          "pos": 17,
+          "team": "young-talent",
+          "points": 0,
+          "played": 9,
+          "won": 0,
+          "drawn": 0,
+          "lost": 9,
+          "gf": 11,
+          "ga": 44,
+          "gd": -33,
+          "isUs": false
+        },
+        {
+          "pos": 18,
+          "team": "sacachispas",
+          "points": 0,
+          "played": 10,
+          "won": 0,
+          "drawn": 0,
+          "lost": 10,
+          "gf": 4,
+          "ga": 37,
+          "gd": -33,
+          "isUs": false
+        }
+      ],
+      "lastResults": [
+        {
+          "date": "2026-11-29",
+          "round": 11,
+          "time": "08:00",
+          "home": "V.HOSPITALENSE B",
+          "away": "FC.INDEPENDENT CATALUNYA",
+          "opponent": "V.HOSPITALENSE B",
+          "homeAway": "A",
+          "venue": "m.hospitalense",
+          "played": true,
+          "score": "2–3",
+          "outcome": "W",
+          "scorers": [
+            {
+              "name": "Cesar R",
+              "goals": 2
+            },
+            {
+              "name": "Candy",
+              "goals": 1
+            }
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "round": 10,
+          "time": "08:00",
+          "home": "FC.INDEPENDENT CATALUNYA",
+          "away": "ATº VALLES",
+          "opponent": "ATº VALLES",
+          "homeAway": "H",
+          "venue": "mun/canyelles",
+          "played": true,
+          "score": "5–4",
+          "outcome": "W"
+        },
+        {
+          "date": "2026-11-15",
+          "round": 9,
+          "time": "09:00",
+          "home": "C.E.LLIÇA DÁMUNT",
+          "away": "FC.INDEPENDENT CATALUNYA",
+          "opponent": "C.E.LLIÇA DÁMUNT",
+          "homeAway": "A",
+          "venue": "m.parc esportiu tenes lliça dámunt",
+          "played": true,
+          "score": "3–3",
+          "outcome": "D"
+        },
+        {
+          "date": "2026-11-08",
+          "round": 8,
+          "time": "08:00",
+          "home": "FC.INDEPENDENT CATALUNYA",
+          "away": "UD.EUROBETIS BDN",
+          "opponent": "UD.EUROBETIS BDN",
+          "homeAway": "H",
+          "venue": "mun/canyelles",
+          "played": true,
+          "score": "1–1",
+          "outcome": "D"
+        },
+        {
+          "date": "2026-11-01",
+          "round": 7,
+          "time": "08:00",
+          "home": "TRINIDAD-PALAMOS",
+          "away": "FC.INDEPENDENT CATALUNYA",
+          "opponent": "TRINIDAD-PALAMOS",
+          "homeAway": "A",
+          "venue": "trinidad vieja",
+          "played": true,
+          "score": "2–2",
+          "outcome": "D"
+        },
+        {
+          "date": "2026-10-25",
+          "round": 6,
+          "time": "08:00",
+          "home": "YOUNG-TALENT",
+          "away": "FC.INDEPENDENT CATALUNYA",
+          "opponent": "YOUNG-TALENT",
+          "homeAway": "A",
+          "venue": "municpal badalona sud",
+          "played": true,
+          "score": "0–3",
+          "outcome": "W"
+        }
+      ],
+      "nextMatches": [
+        {
+          "date": "2026-12-13",
+          "round": 12,
+          "time": "08:00",
+          "home": "FC.INDEPENDENT CATALUNYA",
+          "away": "V.MONTCADA",
+          "opponent": "V.MONTCADA",
+          "homeAway": "H",
+          "venue": "mun/canyelles",
+          "played": false,
+          "score": null,
+          "outcome": null
+        },
+        {
+          "date": "2026-12-20",
+          "round": 13,
+          "time": "08:00",
+          "home": "UD.LOURDES A",
+          "away": "FC.INDEPENDENT CATALUNYA",
+          "opponent": "UD.LOURDES A",
+          "homeAway": "A",
+          "venue": "can vila mollet",
+          "played": false,
+          "score": null,
+          "outcome": null
+        }
+      ],
+      "links": {
+        "competition": "https://aec84.com/competicion/17/0",
+        "ranking": "https://aec84.com/competicion/17/0#nav-ranking",
+        "fixtures": "https://aec84.com/competicion/17/0#nav-fixture"
+      },
+      "fetchedAt": "2026-12-02T10:35:00.000Z",
+      "ok": true
+    }
+  }
+}
