@@ -4,3 +4,13 @@
 .data-notice { color: var(--color-text-tertiary); }
 .data-notice a { color: var(--color-text-accent); text-decoration: underline; }
 .empty-note { color: var(--color-text-secondary); font-size: 17px; line-height: 28px; }
+
+/* /ds reference page */
+.ds-section { gap: var(--spacing-xl); border-top: 1px solid var(--color-border-subtle); }
+.ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xl); }
+.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--spacing-sm); }
+.ds-swatches > div { display: flex; align-items: center; gap: var(--spacing-sm); }
+.ds-swatches span { width: 32px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-default); flex: none; }
+.ds-swatches code, .ds-text code { font-size: 12px; color: var(--color-text-tertiary); }
+.ds-text { display: flex; flex-direction: column; gap: var(--spacing-xs); overflow: hidden; }
+.ds-text .t-display-giant { line-height: 1; }

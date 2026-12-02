@@ -8,11 +8,12 @@ export const CONTACT = {
 };
 
 // Footer sponsors. `url: null` shows the logo without a link.
+// Heights from the Figma Footer: desktop `height`, phones `mobileHeight`.
 export const SPONSORS = [
-  { name: "Ecozono", logo: "/assets/sponsor-ecozono.svg", width: 160, height: 38, url: "https://www.ecozono.es/agua/" },
-  { name: "Vertizontal", logo: "/assets/sponsor-vertizontal.svg", width: 160, height: 70, url: null },
-  { name: "Diversfera", logo: "/assets/sponsor-diversfera.png", width: 160, height: 43, url: "https://diversfera.com/" },
-  { name: "Mas Homes", logo: "/assets/sponsor-mas-homes.svg", width: 58, height: 48, url: "https://www.mashomes.es/en" },
+  { name: "Ecozono", logo: "/assets/sponsor-ecozono.svg", width: 126, height: 30, mobileHeight: 24, url: "https://www.ecozono.es/agua/" },
+  { name: "Vertizontal", logo: "/assets/sponsor-vertizontal.svg", width: 123, height: 54, mobileHeight: 40, url: null },
+  { name: "Diversfera", logo: "/assets/sponsor-diversfera.png", width: 119, height: 32, mobileHeight: 24, url: "https://diversfera.com/" },
+  { name: "Mas Homes", logo: "/assets/sponsor-mas-homes.svg", width: 46, height: 38, mobileHeight: 38, url: "https://www.mashomes.es/en" },
 ];
 
 // League logos and links, per team.

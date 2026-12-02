@@ -65,7 +65,7 @@ export function StandingCard({ title, position, points, items }) {
       <div className="standing-card__summary">
         <p className="t-overline-tiny muted">{title}</p>
         <p className="standing-card__pos t-display-m">{position}</p>
-        <p className="t-body-s-b muted">{points}</p>
+        <p className="t-label-s muted">{points}</p>
       </div>
       <ol className="table-mini">
         {items.map((i) => <StandingItem key={i.pos} {...i} />)}

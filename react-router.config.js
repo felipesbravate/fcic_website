@@ -22,6 +22,7 @@ export default {
       for (const page of Object.keys(PAGES)) paths.push(pagePath(page, lang));
       for (const slug of slugs) paths.push(pagePath("player", lang, slug));
     }
+    paths.push("/ds");
     return paths;
   },
 };

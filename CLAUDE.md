@@ -16,9 +16,11 @@ over hand-maintained content.
 - The approved design is the coded prototype (artifact R8chBNwu5QndvwPfiw6WRo)
   built from Figma: DS "Independent Design System" (file vPeayc8Rz78yznf8KxYdrC)
   and "FCIC new site" (file mVhHZlHSQyAZyaSFzgDiSQ).
-- `app/styles/tokens.css` and `app/styles/styles.css` come from the prototype
-  unchanged (only asset URLs made absolute). Match Figma values exactly; do not
-  "improve" spacing, type or copy. New states go in `app/styles/app.css`.
+- The DS is in code in `app/ds/` (see its README). Tokens come from
+  `app/ds/tokens/figma-tokens.json` via `npm run tokens`; never hand-edit tokens.css.
+  Where Figma and the prototype differ, Figma wins (differences listed in app/ds/README.md).
+- Match Figma values exactly; do not "improve" spacing, type or copy. Pages use DS
+  components through the adapters in `app/components/`.
 - Player card = Felipe's player-card-name + Country components; player/tiny is kept.
 
 ## Data

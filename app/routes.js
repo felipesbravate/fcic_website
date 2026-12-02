@@ -20,5 +20,6 @@ function pages(lang) {
 export default [
   ...pages(DEFAULT_LANG),
   ...LANGS.filter((l) => l !== DEFAULT_LANG).flatMap((l) => prefix(l, pages(l))),
+  route("ds", "routes/ds.jsx"),
   route("*", "routes/not-found.jsx"),
 ];

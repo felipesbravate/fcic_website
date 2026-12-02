@@ -34,7 +34,8 @@ export function TopNav({ homeHref, links, active, languages, navLabel, langLabel
 
 /**
  * Footer. Surface (Desktop / Mobile) follows the screen width in CSS.
- * sponsors: [{ name, logo, width, height, url }]; contacts: [{ label, href, trailingIcon }]
+ * sponsors: [{ name, logo, width, height, mobileHeight, url }] (sizes as in Figma);
+ * contacts: [{ label, href, trailingIcon }]
  */
 export function Footer({ sponsorsLabel, sponsors, newTabText, signature, contacts }) {
   return (
@@ -43,7 +44,10 @@ export function Footer({ sponsorsLabel, sponsors, newTabText, signature, contact
         <p className="sponsors__label">{sponsorsLabel}</p>
         <ul className="sponsors__list">
           {sponsors.map((s) => {
-            const img = <img src={s.logo} width={s.width} height={s.height} alt={s.url ? "" : s.name} />;
+            const img = (
+              <img src={s.logo} width={s.width} height={s.height} alt={s.url ? "" : s.name}
+                style={{ "--logo-h": `${s.height}px`, "--logo-h-sm": `${s.mobileHeight ?? s.height}px` }} />
+            );
             return (
               <li key={s.name}>
                 {s.url ? <a href={s.url} target="_blank" rel="noopener sponsored" aria-label={`${s.name} ${newTabText}`}>{img}</a> : img}

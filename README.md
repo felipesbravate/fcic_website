@@ -4,9 +4,10 @@ Website of **Futbol Club Independent de Catalunya**, in Catalan, Spanish and
 English. Results, league tables and the squad come from data, so nobody has
 to update them by hand.
 
-The design is the approved coded prototype (Figma "FCIC new site" on the
-"Independent Design System"). `app/styles/tokens.css` and `app/styles/styles.css`
-are taken from it unchanged; the React components render the same markup.
+The design comes from Figma: the **design system** ("Independent Design System")
+lives in code in `app/ds/` (tokens, text styles and one React component per Figma
+component; see [app/ds/README.md](app/ds/README.md) and the **/ds** page), and the
+pages follow the approved prototype of "FCIC new site".
 
 ## Run it
 
@@ -15,7 +16,8 @@ Needs Node 20.19 or newer.
 ```bash
 npm install
 npm run dev          # http://localhost:5173, with hot reload
-npm test             # data layer, dates, translations
+npm test             # data layer, dates, translations, tokens
+npm run tokens       # regenerate app/ds/tokens/tokens.css from the Figma snapshot
 npm run build        # static site in build/client
 npm run preview      # serve build/client on http://localhost:4173
 ```
@@ -51,11 +53,12 @@ app/
   routes-meta.js       languages and page paths (shared with the build config)
   root.jsx             <html>, fonts, styles
   routes/              one file per page
-  components/          layout (nav, footer, team switch), match/table cards, player cards
+  ds/                  design system: tokens from Figma + one component per Figma component
+  components/          adapters: data + translations -> DS components; page hero, team switch
   data/                service.js (the API the pages use), sources/, mock data, selectors
   i18n/                ca.js, es.js, en.js (interface text) + date/ordinal formatting
   content/             editorial text in 3 languages: history, classics, tour, sponsors
-  styles/              tokens.css + styles.css from the prototype; app.css for new states
+  styles/              styles.css (component and page CSS), app.css for new states and /ds
 public/assets/         images: crests, flags, player photos, Classics photos, sponsors
 docs/data-api.md       what the club API must serve
 scripts/               preview server, mock API

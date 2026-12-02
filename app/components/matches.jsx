@@ -83,7 +83,7 @@ export function ResultCard({ team, results }) {
     <ResultsCard
       title={title}
       meta={meta}
-      us={{ name: US.name, crest: team === "first" ? US.crest : null, goals: g.us }}
+      us={{ name: US.name, crest: US.crest, goals: g.us }}
       them={{ name: them.name, crest: them.crest, goals: g.them }}
       scorers={scorersLine(t, latest)}
       list={rest.slice(0, 3).map((m) => {

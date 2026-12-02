@@ -25,6 +25,16 @@ const VET_NAMES = {
   "young-talent": "Young-Talent", "sacachispas": "Sacachispas",
 };
 
+// AEC84 crests saved in public/assets/teams-aec84/<file>.webp (exported from
+// the Figma "AEC84 team" component). Sacachispas has none yet.
+const VET_CRESTS = {
+  "V. Guineueta": "guineueta", "P. Barcelonista Cervelló": "cervello", "Bellavista Milan": "bellavista",
+  "V. Montcada": "montcada", "V. Can Llong B": "canllong", "UD Eurobetis Badalona": "eurobetis",
+  "V. Gladiador": "gladiador", "At. Vallès": "atvalles", "Trinidad-Palamós": "trinidad",
+  "YTBS Sant Roc Mar": "santrocmar", "UD Lourdes A": "lourdes", "V. Hospitalense B": "hospitalense",
+  "CE Lliçà d'Amunt": "llica", "UD Andalucía": "andalucia", "V. Sistrell": "sistrells", "Young-Talent": "youngtalent",
+};
+
 // AEC84 venue codes -> full name and the short form used on the home page.
 const VET_VENUES = {
   "mun/canyelles": ["Camp Futbol Canyelles", "Canyelles"],
@@ -47,15 +57,15 @@ const FIRST_HOME_AWAY = {
 const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 
 function teamRef(raw, team) {
-  if (raw === "FCIC" || raw === US) return { name: US, crest: team === "first" ? US_CREST : null, isUs: true };
+  if (raw === "FCIC" || raw === US) return { name: US, crest: US_CREST, isUs: true };
   if (team === "first") {
     const s = slug(raw);
     return { name: raw, crest: BIFL_CRESTS.has(s) ? `/assets/teams/${s}.webp` : null, isUs: false };
   }
   const key = raw.toLowerCase();
   const name = VET_NAMES[key] ?? raw.replace(/\b\w/g, (c) => c.toUpperCase());
-  // No AEC84 crests yet, and the prototype shows none for the veterans.
-  return { name, crest: null, isUs: name === US };
+  if (name === US) return { name, crest: US_CREST, isUs: true };
+  return { name, crest: VET_CRESTS[name] ? `/assets/teams-aec84/${VET_CRESTS[name]}.webp` : null, isUs: false };
 }
 
 function venue(raw, team) {

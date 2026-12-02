@@ -13,16 +13,19 @@ export function League({ league, width, height, className }) {
   return <img className={className} src={LEAGUE_ASSET[league]} width={width} height={height} alt={league} />;
 }
 
-/** BIFL team (19:173) and AEC84 team (131:650): a team crest, or the Generic shield. */
-export function TeamLogo({ src, size = 20, className = "team-crest", generic = false }) {
+/**
+ * BIFL team (19:173) and AEC84 team (131:650): a team crest, or the Generic
+ * shield when the team has none (the "Generic" variant). `generic={false}` shows nothing instead.
+ */
+export function TeamLogo({ src, size = 20, className = "team-crest", generic = true }) {
   if (src) return <img className={className} src={src} width={size} height={size} alt="" />;
-  return generic ? <GenericCrest /> : null;
+  return generic ? <GenericCrest className={`${className} crest-generic`} /> : null;
 }
 
 /** "Generic" variant of BIFL team / AEC84 team. */
-export function GenericCrest() {
+export function GenericCrest({ className = "crest-generic" }) {
   return (
-    <svg className="crest-generic" viewBox="0 0 24 28" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 28" aria-hidden="true">
       <path d="M12 1.5 2.5 5v8.5c0 6 4.2 10.6 9.5 13 5.3-2.4 9.5-7 9.5-13V5L12 1.5Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );

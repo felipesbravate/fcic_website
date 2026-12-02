@@ -65,7 +65,7 @@ const RESULT_TYPE = { Win: "win", Draw: "draw", Loss: "loss" };
 export function Result({ type, home, away, title }) {
   return (
     <span className={`result result--${RESULT_TYPE[type]}`} title={title}>
-      <b>{home}</b><span>x</span><b>{away}</b>
+      <b>{home}</b><ScoreX size={11} /><b>{away}</b>
     </span>
   );
 }
