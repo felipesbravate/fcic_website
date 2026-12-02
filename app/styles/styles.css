@@ -799,6 +799,7 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 .scoreline dt { display: flex; align-items: center; gap: var(--spacing-sm); } /* card-teams: 12px */
 .table-mini li > span:nth-child(2) { display: flex; align-items: center; gap: var(--spacing-xs); min-width: 0; }
 .table-mini li.is-us > span:nth-child(2) { gap: 10px; }
+.table-mini .team-crest { width: 25px; height: 20px; } /* standing-item: crest slot 25x20, 36px rows */
 
 /* Player card info (Figma 42:5140): number in its own column so the name AND the country line
    both start at the same x, whatever the number's width (1 or 2 digits). */

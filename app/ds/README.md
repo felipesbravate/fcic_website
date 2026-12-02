@@ -85,13 +85,13 @@ team switch, position card, tiles, timeline, trips...) stay in
 7. standing-card "6 points of 24" is Label/Small, was Body/Small/Bold.
 8. League table: FCIC's points are Heading/S, were 16px Archivo.
 9. results-row Away: the home side (opponent) is text/tertiary, was secondary.
-10. Team crests: 24px crest centred in a 30x24 box (the BIFL team / AEC84 team instance size), in card-teams, results-row, results-card, table-row and standing-item. Gap to the name: 12 in card-teams, 8 in results-row, table-row and standing-item (10 in the FCIC rows), 10 in the results-card list.
+10. Team crests: 24px crest centred in a 30x24 box (the BIFL team / AEC84 team instance size), in card-teams, results-row, results-card and table-row; standing-item uses a 25x20 slot (see 15). Gap to the name: 12 in card-teams, 8 in results-row, table-row and standing-item (10 in the FCIC rows), 10 in the results-card list.
 
 11. Veterans now show AEC84 crests everywhere crests appear (prototype had none), and FCIC's crest next to its name in the veterans cards.
 12. Teams without a crest show the Generic shield in tables and lists, so names stay aligned.
 13. text/disabled is lavender/500 (#7376ab), was lavender/400. New tokens: lavender/500, text/accent-hover, text/accent-pressed, surface/light, Gradient/Card scrim, Shadow/Player name, and text styles Display/Giant, Display/XL, Heading/XS, Body/XLarge, Body/Large.
 14. Button Tiny is 24px high (size/control-xs), was 22px.
-15. standing-item: 40px rows, 16px gaps, 8/16 padding, team name text/secondary. table-row: FCIC row radius/md. The team column stays 360px including the crest: Figma's 398 (crest + 8 + 360) makes the row 942px, wider than the 912px component and the 911px table, and pushes Goals out of view.
+15. standing-item: crest slot 25x20 (20px crest, updated by Felipe in Figma), 36px rows, 16px gaps, 8/16 padding, team name text/secondary. table-row: FCIC row radius/md. The team column stays 360px including the crest: Figma's 398 (crest + 8 + 360) makes the row 942px, wider than the 912px component and the 911px table, and pushes Goals out of view.
 
 Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card list
 show the team crest before the name. table-row and standing-item now have it in
