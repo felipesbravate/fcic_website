@@ -55,7 +55,7 @@ fails if the CSS is out of date.
 | Match card (15:885) | `MatchCard` | Team (First team / Veteranos) = `title` + `league` |
 | result (49:745) | `Result` | `type`: Win, Draw, Loss · `homeScore`, `awayScore` |
 | result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN |
-| results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary` · `where`: Home, Away |
+| results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary`, `scorers` · `where`: Home, Away |
 | results-card (28:531) | `ResultsCard` | Team = `title` |
 | table-header (147:1614) | `TableHeader` | Surface Desktop / Mobile follows the screen width |
 | table-row (52:826) | `TableRow` (inside `LeagueTable`) | `position`, `team`, `points`, `played`, `won`, `drawn`, `lost`, `goalDifference`, `goals` · `type`: Regular, FCIC · Surface Desktop / Mobile follows the screen width |
@@ -98,3 +98,7 @@ Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card li
 show the team crest before the name. table-row and standing-item now have it in
 Figma too; the results-card list doesn't yet, so it uses the same crest box with
 the list's 10px gap.
+
+### results-row update (2 Dec 2026)
+
+Scorers sit under the score as one Overline/Tiny line in text/tertiary ("Goals: Cesar R ×2 · Candy"), 11px below the result and centred on it; rows with scorers are 84px, rows without stay 76px; content is top-aligned. From 1440px the home side is 375px and the away side fills, as in Figma; on narrower screens both sides stay equal so names don't get squeezed. On phones the scorers line sits under the result in the flow.

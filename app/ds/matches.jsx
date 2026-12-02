@@ -85,7 +85,8 @@ export function ResultBadge({ result, language = "CA", title }) {
 /**
  * results-row (matches page). Figma props: Date, Matchday, Ground, FCIC, Adversary,
  * Where ("Home" | "Away": FCIC's side, so Away puts the adversary first).
- * fcic / adversary: { name, crest }; result: Result props.
+ * fcic / adversary: { name, crest }; result: Result props;
+ * scorers: optional text under the score, e.g. "Goals: Cesar R ×2 · Candy" (Overline/Tiny).
  */
 export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, fcic, adversary, result, scorers }) {
   const [home, away] = where === "Away" ? [adversary, fcic] : [fcic, adversary];
@@ -97,11 +98,13 @@ export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, f
       </div>
       <div className="results-row__match">
         <span className="results-row__home t-heading-s">{home.name}<TeamLogo src={home.crest} /></span>
-        <Result {...result} />
+        <span className="results-row__score">
+          <Result {...result} />
+          {scorers && <span className="results-row__scorers t-overline-tiny">{scorers}</span>}
+        </span>
         <span className="results-row__away t-heading-s"><TeamLogo src={away.crest} />{away.name}</span>
       </div>
       <p className="results-row__ground t-body-s">{ground}</p>
-      {scorers}
     </li>
   );
 }

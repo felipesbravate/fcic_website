@@ -33,6 +33,12 @@ export function DataNotice({ result, team }) {
   );
 }
 
+/** "Goals: Cesar R ×2 · Candy" for the results-row, or null. */
+function scorersText(t, match) {
+  if (!match.scorers?.length) return null;
+  return `${t.scorers}: ${match.scorers.map((s) => s.name + (s.goals > 1 ? ` ×${s.goals}` : "")).join(" · ")}`;
+}
+
 function scorersLine(t, match) {
   if (!match.scorers?.length) return null;
   const names = match.scorers.map((s) => s.name + (s.goals > 1 ? ` ×${s.goals}` : "")).join(" · ");
@@ -138,7 +144,7 @@ export function ResultsRow({ match }) {
       adversary={opponent(match)}
       result={{ type: RESULT_TYPE[o], homeScore: match.score.home, awayScore: match.score.away, title: t.outcome[o] }}
       ground={match.venue?.name ?? ""}
-      scorers={scorersLine(t, match)}
+      scorers={scorersText(t, match)}
     />
   );
 }

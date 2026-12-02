@@ -109,7 +109,7 @@ export default function DesignSystem() {
           <div className="glass-table">
             <ul>
               <ResultsRow where="Home" date="Sun 22 Nov" matchday="Matchday 10" fcic={US} adversary={THEM} result={{ type: "Draw", homeScore: 1, awayScore: 1 }} ground="Camp Futbol Canyelles" />
-              <ResultsRow where="Away" date="Sun 22 Nov" matchday="Matchday 10" fcic={US} adversary={THEM} result={{ type: "Win", homeScore: 0, awayScore: 2 }} ground="Campo" scorers={<Scorers label="Goals" names="Cesar R ×2" />} />
+              <ResultsRow where="Away" date="Sun 22 Nov" matchday="Matchday 10" fcic={US} adversary={THEM} result={{ type: "Win", homeScore: 0, awayScore: 2 }} ground="Campo" scorers="Goals: Cesar R ×2 · Candy" />
             </ul>
           </div>
           <div className="grid-2">
