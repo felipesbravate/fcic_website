@@ -57,8 +57,8 @@ fails if the CSS is out of date.
 | result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN |
 | results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary` · `where`: Home, Away |
 | results-card (28:531) | `ResultsCard` | Team = `title` |
-| table-header (52:815) | `TableHeader` | |
-| table-row (52:826) | `TableRow` (inside `LeagueTable`) | `position`, `team`, `points`, `played`, `won`, `drawn`, `lost`, `goalDifference`, `goals` · `type`: Regular, FCIC |
+| table-header (147:1614) | `TableHeader` | Surface Desktop / Mobile follows the screen width |
+| table-row (52:826) | `TableRow` (inside `LeagueTable`) | `position`, `team`, `points`, `played`, `won`, `drawn`, `lost`, `goalDifference`, `goals` · `type`: Regular, FCIC · Surface Desktop / Mobile follows the screen width |
 | standing-item (23:183) | `StandingItem` | `type`: Default, FCIC |
 | standing-card (25:227) | `StandingCard` | |
 
@@ -91,7 +91,8 @@ team switch, position card, tiles, timeline, trips...) stay in
 12. Teams without a crest show the Generic shield in tables and lists, so names stay aligned.
 13. text/disabled is lavender/500 (#7376ab), was lavender/400. New tokens: lavender/500, text/accent-hover, text/accent-pressed, surface/light, Gradient/Card scrim, Shadow/Player name, and text styles Display/Giant, Display/XL, Heading/XS, Body/XLarge, Body/Large.
 14. Button Tiny is 24px high (size/control-xs), was 22px.
-15. standing-item: crest slot 25x20 (20px crest), 36px rows, 16px gaps, 8/16 padding, team name text/secondary. table-row: FCIC row radius/md; the Team column fills the table width (Figma: fill container), crest 30 + gap 8 (10 in the FCIC row) + the name filling the rest; the stat columns keep their fixed widths, so table-header lines up. Long names end in an ellipsis with the full name on hover.
+15. standing-item: crest slot 25x20 (20px crest), 36px rows, 16px gaps, 8/16 padding, team name text/secondary.
+16. table-header (now Desktop / Mobile) and table-row (Desktop / Mobile), updated 2 Dec 2026: rows 56px, header 52px; position in Body/Large/Bold (white on desktop, secondary on mobile, yellow for FCIC); Team fills the width (crest 30x24 + 8, or 10 for FCIC, + name); FCIC points Heading/XS on desktop and Body/Large/Bold on mobile; no corner radius on the FCIC row. Mobile (below 1024px) uses 16px gaps and a 234px minimum Team column, so the table scrolls sideways on phones. One difference: the position column is 20px on mobile too (Figma: 10px in the row, 20px in the header), because a table column can't be two widths and "18" needs ~19px.
 
 Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card list
 show the team crest before the name. table-row and standing-item now have it in

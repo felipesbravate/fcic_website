@@ -514,40 +514,46 @@ body {
 .stat-strip dt { color: var(--color-text-tertiary); text-transform: uppercase; }
 .stat-strip dd { order: -1; }
 
+/* table-header (147:1614) + table-row (52:826), Surface Mobile below 1024px and Desktop above */
 .league-table { overflow-x: auto; border-color: rgba(255, 255, 255, .13); background: var(--color-surface-glass); }
-.league-table table { width: 100%; min-width: 640px; border-collapse: collapse; }
-.league-table th, .league-table td { height: 52px; padding: 0 var(--spacing-sm); text-align: center; white-space: nowrap; }
+.league-table table { width: 100%; border-collapse: collapse; }
+.league-table th, .league-table td { box-sizing: content-box; height: 56px; padding: 0 0 0 var(--spacing-md); text-align: center; white-space: nowrap; }
+.league-table thead th { height: 52px; } /* table-header */
 .league-table thead th {
-  font-size: 12px; line-height: 16px; letter-spacing: 0.8px; font-weight: 600; text-transform: uppercase;
+  font-size: 12px; line-height: 16px; letter-spacing: 0.8px; font-weight: 600; text-transform: uppercase; /* Label/Small */
   color: var(--color-text-tertiary);
 }
-.league-table thead th:first-child { font-size: 16px; line-height: 20px; letter-spacing: 1.2px; }
+.league-table thead th:first-child { font-size: 16px; line-height: 20px; letter-spacing: 1.2px; } /* Label/Large */
 .league-table abbr { text-decoration: none; }
 .league-table tbody td, .league-table tbody th {
-  font-size: 14px; line-height: 18px; letter-spacing: 0.8px; font-weight: 600; color: var(--color-text-secondary);
+  font-size: 14px; line-height: 18px; letter-spacing: 0.8px; font-weight: 600; color: var(--color-text-secondary); /* Body/Medium/Bold */
 }
-.league-table tbody th { font-weight: 400; }
+.league-table tbody th { font-weight: 400; } /* Body/Medium/Regular */
+/* Columns: # 20 · Team (fills, min 234) · Pts 32 · P W D L 24 · GD 28 · Goals 48 */
+.league-table tr > :first-child { width: 20px; padding-left: var(--spacing-xl); }
+.league-table tbody tr > :first-child { font-size: 16px; line-height: 20px; letter-spacing: 0.8px; font-weight: 600; } /* Body/Large/Bold */
 .league-table th:nth-child(2) { text-align: left; width: 100%; }
-.league-table tr > :first-child { width: 20px; padding-left: var(--spacing-xl); font-size: 16px; line-height: 20px; letter-spacing: 1.2px; color: var(--color-text-primary); }
-.league-table tr > :last-child { padding-right: var(--spacing-xl); }
+.league-table tbody .team-cell { min-width: 234px; }
+.league-table tr > :nth-child(3) { width: 32px; }
+.league-table tr > :nth-child(n+4):nth-child(-n+7) { width: 24px; }
+.league-table tr > :nth-child(n+5):nth-child(-n+7) { padding-left: var(--spacing-xl); }
+.league-table tr > :nth-child(8) { width: 28px; }
+.league-table tr > :last-child { width: 48px; padding-right: var(--spacing-xl); }
 .league-table tbody tr.is-us { background: var(--gradient-accent-glass); }
-.league-table tbody tr.is-us > :first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
-.league-table tbody tr.is-us > :last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
 .league-table tbody tr.is-us .team-cell { gap: 10px; }
 .league-table tbody tr.is-us > * { color: var(--color-text-primary); font-weight: 600; }
 .league-table tbody tr.is-us > :first-child { color: var(--color-text-accent); }
-.league-table tbody tr.is-us > :nth-child(3) { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 20px; line-height: 20px; letter-spacing: -0.01em; } /* Heading/S */
+.league-table tbody tr.is-us > :nth-child(3) { font-size: 16px; line-height: 20px; } /* Body/Large/Bold (Mobile) */
 @media (min-width: 1024px) {
-  .league-table table { min-width: 0; table-layout: fixed; }
-  .league-table th, .league-table td { box-sizing: content-box; padding: 0 0 0 var(--spacing-3xl); }
-  .league-table tr > :first-child { width: 12px; padding-left: var(--spacing-xl); }
-  .league-table th:nth-child(2) { width: auto; } /* table-row Team: fills the table width (other columns fixed) */
-  .league-table tr > :nth-child(3) { width: 32px; }
-  .league-table tr > :nth-child(n+4):nth-child(-n+7) { width: 24px; }
+  .league-table table { table-layout: fixed; }
+  .league-table th, .league-table td { padding-left: var(--spacing-3xl); }
+  .league-table tr > :first-child { padding-left: var(--spacing-xl); }
   .league-table tr > :nth-child(n+5):nth-child(-n+7) { padding-left: var(--spacing-xl); }
-  .league-table tr > :nth-child(8) { width: 28px; }
-  .league-table tr > :last-child { width: 48px; text-align: left; padding-right: var(--spacing-xl); }
-  .league-table tr > :last-child > * { display: inline-block; width: 48px; text-align: center; }
+  .league-table th:nth-child(2) { width: auto; } /* Team fills the table width */
+  .league-table tbody .team-cell { min-width: 0; }
+  .league-table tbody tr > :first-child { color: var(--color-text-primary); }
+  .league-table tbody tr.is-us > :first-child { color: var(--color-text-accent); }
+  .league-table tbody tr.is-us > :nth-child(3) { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 16px; line-height: 16px; letter-spacing: -0.01em; } /* Heading/XS */
 }
 
 /* Squad: library player-card (282x224, radius/lg, Gradient/Card scrim) */

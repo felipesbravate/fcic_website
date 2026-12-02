@@ -18,7 +18,7 @@ export function LeagueTable({ columns, rows }) {
   );
 }
 
-/** table-header. The team column has no abbreviation. */
+/** table-header (147:1614). Surface (Desktop / Mobile) follows the screen width in CSS. */
 export function TableHeader({ columns }) {
   return (
     <tr>
