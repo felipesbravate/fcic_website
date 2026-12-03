@@ -74,7 +74,8 @@ function teamRef(raw, team) {
 function venue(raw, team) {
   if (!raw) return null;
   if (team === "vets") {
-    const [name, short] = VET_VENUES[raw.toLowerCase()] ?? [raw];
+    // Unknown codes are shown as written, with capitals: "m.la planada" -> "M.La Planada".
+    const [name, short] = VET_VENUES[raw.toLowerCase()] ?? [raw.replace(/(^|[\s./])(\p{L})/gu, (m, p, c) => p + c.toUpperCase())];
     return { name, short: short ?? name };
   }
   return { name: raw, short: raw };
