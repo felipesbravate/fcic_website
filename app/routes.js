@@ -14,6 +14,7 @@ function pages(lang) {
     route("history", "routes/history.jsx", { id: id("history") }),
     route("classics", "routes/classics.jsx", { id: id("classics") }),
     route("tour", "routes/tour.jsx", { id: id("tour") }),
+    route("birra", "routes/birra.jsx", { id: id("birra") }),
   ];
 }
 

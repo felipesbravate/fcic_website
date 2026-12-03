@@ -111,7 +111,7 @@ export default function Home() {
               </span>
             </Link>
             {/* No beer page yet: the tile leads to the beer section of History. */}
-            <Link className="tile tile--beer" to={`${pagePath("history", lang)}#birra`}>
+            <Link className="tile tile--beer" to={pagePath("birra", lang)} prefetch="intent">
               <LaNostraBirra className="tile__logo" />
               <span className="tile__text">
                 <span className="t-overline-meta dash dash--red">{h.beerMeta}</span>

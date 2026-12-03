@@ -870,3 +870,52 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 /* player/small (42:5504) and player/medium (42:5392) */
 .player-medium { display: inline-flex; align-items: flex-end; gap: var(--spacing-md); white-space: nowrap; }
 .player-medium__num { font-family: var(--font-body); font-weight: 700; font-size: 32px; line-height: normal; color: var(--color-text-negative); }
+
+/* =====================================================================
+   La Nostra Birra (FCIC new site 189:18452). Desktop values from Figma;
+   phones stack the columns, using the same side padding as other sections.
+   ===================================================================== */
+.birra { display: flex; flex-direction: column; gap: var(--spacing-5xl); padding: var(--spacing-3xl) var(--spacing-md) var(--spacing-5xl); }
+.birra > * { width: 100%; max-width: 1248px; margin-inline: auto; }
+@media (min-width: 768px) { .birra { padding-inline: var(--spacing-3xl); } }
+@media (min-width: 1280px) { .birra { padding-inline: var(--spacing-6xl); } }
+
+/* Story: label tile + "one idea, three hands" */
+.birra-story { display: flex; flex-direction: column; gap: var(--spacing-3xl); }
+.birra-label { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl); margin: 0; }
+.birra-label__caption { display: flex; flex-direction: column; gap: var(--spacing-md); text-align: center; color: var(--color-text-tertiary); }
+.birra-chapters { display: flex; flex-direction: column; gap: var(--spacing-3xl); min-width: 0; }
+.birra-chapters__list { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.birra-chapter {
+  display: flex; align-items: flex-start; gap: var(--spacing-xl); padding: var(--spacing-xl);
+  background: var(--color-surface-glass); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: var(--effect-glass-card); backdrop-filter: var(--effect-glass-card);
+}
+.birra-chapter__num { flex: none; color: var(--color-text-secondary); }
+.birra-chapter__text { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); }
+.birra-chapter__text .t-body-m, .birra-note .t-body-m { color: var(--color-text-body); }
+@media (min-width: 1024px) {
+  .birra-story { flex-direction: row; align-items: flex-start; }
+  .birra-label { flex: 0 0 480px; }
+  .birra-chapters { flex: 1; }
+}
+
+/* How it tastes: three notes */
+.birra-taste { display: flex; flex-direction: column; gap: var(--spacing-3xl); }
+.birra-notes { display: grid; gap: var(--spacing-xl); }
+@media (min-width: 768px) { .birra-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.birra-note {
+  display: flex; flex-direction: column; gap: var(--spacing-xs); padding: var(--spacing-3xl) var(--spacing-xl);
+  background: var(--color-surface-glass-strong); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg);
+}
+.birra-note .t-heading-s { color: var(--color-text-accent); }
+
+/* CTA: try it */
+.birra-cta {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xl);
+  padding: var(--spacing-2xl); background: var(--color-surface-brand); border-radius: var(--radius-xl);
+}
+.birra-cta__text { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+@media (min-width: 768px) {
+  .birra-cta { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--spacing-4xl); }
+}

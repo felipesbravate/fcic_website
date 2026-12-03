@@ -31,7 +31,17 @@ export function GenericCrest({ className = "crest-generic" }) {
   );
 }
 
-/** la-nostra-birra (36:3610) */
-export function LaNostraBirra({ width = 142, height = 160, className }) {
+/**
+ * la-nostra-birra (36:3610). The artwork is brand/blue; pass `color` (e.g. the
+ * yellow used on the beer page) to recolour it, as an instance override does in Figma.
+ */
+export function LaNostraBirra({ width = 142, height = 160, className, color }) {
+  if (color) {
+    const mask = 'url("/assets/la-nostra-birra.svg") center / contain no-repeat';
+    return (
+      <span className={className} aria-hidden="true"
+        style={{ display: "block", width, height, background: color, WebkitMask: mask, mask }} />
+    );
+  }
   return <img className={className} src="/assets/la-nostra-birra.svg" width={width} height={height} alt="" />;
 }

@@ -15,6 +15,7 @@ export const PAGES = {
   history: "history",
   classics: "classics",
   tour: "tour",
+  birra: "birra",
 };
 
 export function langPrefix(lang) {

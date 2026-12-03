@@ -70,6 +70,7 @@ scripts/               preview server, mock API
   (and the photo in `public/assets/classics/`).
 - **Sponsors, contact emails, Instagram:** `app/content/club.js`.
 - **History text:** `app/content/history.js`.
+- **La Nostra Birra page text:** `app/content/birra.js`.
 - **Interface wording:** `app/i18n/ca.js`, `es.js`, `en.js` (same keys in all three;
   a test fails if one is missing).
 - **New season:** league labels (`leagueName`, `season`) in the i18n files.
@@ -81,6 +82,5 @@ Results, tables and the squad are not edited here: they come from the data sourc
 - Player stats, "at the club since" and nicknames are **placeholders** (Roger
   keeps the Figma values). See `app/data/mock/squad.js`.
 - The first-team squad shows "coming soon", as in the prototype.
-- La Nostra Birra has no page yet; its home tile links to the beer section of History.
 - Veterans opponents have no crests (none in AEC84 or the prototype).
 - Hosting and the fcic.cat domain are not decided.

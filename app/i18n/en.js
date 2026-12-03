@@ -4,7 +4,7 @@ export default {
   mainNav: "Main",
   langNav: "Language",
   newTab: "(opens in a new tab)",
-  nav: { home: "Home", matches: "Matches", standings: "Standings", squad: "Squad", history: "History", classics: "Classics", tour: "On Tour" },
+  nav: { home: "Home", matches: "Matches", standings: "Standings", squad: "Squad", history: "History", classics: "Classics", tour: "On Tour", birra: "Nostra Birra" },
   team: { first: "First team", vets: "Veterans" },
   homeTeam: { first: "First team", vets: "Veterans" },
   teamPick: "Team",
@@ -60,6 +60,7 @@ export default {
     history: { title: "History", desc: "The story of FC Independent de Catalunya: 22 years, two teams and plenty of traditions." },
     classics: { title: "Classics", desc: "The Classics: every year since 2012, the club's old guard against the Young Boys." },
     tour: { title: "On Tour", desc: "On Tour: since 2015 we pack our bags and play away. Every trip the club has made." },
+    birra: { title: "La Nostra Birra", desc: "La Nostra Birra: FC Independent de Catalunya's own beer, brewed for our 20th anniversary." },
     notFound: { title: "Page not found", desc: "This page doesn't exist." },
   },
 

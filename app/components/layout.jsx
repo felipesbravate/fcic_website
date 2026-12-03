@@ -9,7 +9,7 @@ import { Eyebrow, Footer as DSFooter, LinkProvider, TopNav as DSTopNav } from ".
 
 export { Eyebrow };
 
-const NAV = ["home", "matches", "standings", "squad", "history", "classics", "tour"];
+const NAV = ["home", "matches", "standings", "squad", "history", "classics", "tour", "birra"];
 
 /** Router link for the DS (internal paths only; the DS renders <a> for the rest). */
 function RouterLink({ href, ...rest }) {
