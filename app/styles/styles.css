@@ -43,8 +43,8 @@ body {
   --effect-rank-glow: 0 0 40px rgba(244, 234, 18, 0.35);
 }
 
-/* Page header font (Figma font/page_header = Maple Street W00). Files in public/fonts;
-   until they are there the titles fall back to Archivo Black. */
+/* Page header font (Figma font/page_header = Maple Street W00, Monotype web licence
+   held by the club, confirmed by Felipe 3 Dec 2026). Falls back to Archivo Black. */
 @font-face {
   font-family: "MapleStreetW00-Regular";
   src: url("/fonts/MapleStreetW00-Regular.woff2") format("woff2"), url("/fonts/MapleStreetW00-Regular.woff") format("woff");
