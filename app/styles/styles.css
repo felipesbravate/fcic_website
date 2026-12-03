@@ -494,6 +494,7 @@ body {
   .results-row + .results-row { border-top-color: var(--color-border-subtle); }
   .results-row__match { grid-column: auto; grid-row: auto; gap: var(--spacing-3xl); }
   .results-row__ground { grid-column: 3; letter-spacing: 0.72px; }
+  .results-row--scorers { align-items: start; } /* with scorers: as in Figma, content from the top so the goals line sits 11px under the score inside the 84px row */
   .results-row__scorers { position: absolute; top: calc(100% + 11px); left: 50%; transform: translateX(-50%); max-width: none; white-space: nowrap; }
   .results-row .t-heading-s { font-size: 16px; line-height: 16px; } /* Heading/XS */
   .result span { font-size: 20px; line-height: 20px; }
