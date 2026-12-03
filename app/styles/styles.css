@@ -744,9 +744,8 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 .with-flag { display: flex; align-items: center; gap: var(--spacing-xs); }
 .with-flag img { flex: none; width: 16px; height: 16px; }
 
-/* ---------- Shared hero intro (Classics, On Tour): Body/XLarge 20/32 ---------- */
-.page-hero__intro { max-width: 640px; margin: 0; font-size: 17px; line-height: 28px; letter-spacing: 1px; color: var(--color-text-body); }
-@media (min-width: 768px) { .page-hero__intro { font-size: 20px; line-height: 32px; letter-spacing: 1.2px; } }
+/* ---------- Shared hero intro (Classics, On Tour, Nostra Birra): Body/Large/Regular ---------- */
+.page-hero__intro { max-width: 640px; margin: 0; font-size: 16px; line-height: 20px; letter-spacing: 0.8px; font-weight: 400; color: var(--color-text-body); } /* Body/Large/Regular (Figma 76:19640) */
 
 /* ---------- Classics (Figma 77:2150) ---------- */
 .editions { display: grid; gap: var(--spacing-xl); grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
