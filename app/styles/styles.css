@@ -745,6 +745,9 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 .with-flag img { flex: none; width: 16px; height: 16px; }
 
 /* ---------- Shared hero intro (Classics, On Tour, Nostra Birra): Body/Large/Regular ---------- */
+/* Title to subtitle: 24px (Figma 76:19640); the hero keeps its larger gap for everything else */
+.page-hero__content > .section-head__title + .page-hero__intro { margin-top: calc(var(--spacing-xl) - var(--spacing-2xl)); }
+@media (min-width: 768px) { .page-hero__content > .section-head__title + .page-hero__intro { margin-top: calc(var(--spacing-xl) - var(--spacing-3xl)); } }
 .page-hero__intro { max-width: 640px; margin: 0; font-size: 16px; line-height: 20px; letter-spacing: 0.8px; font-weight: 400; color: var(--color-text-body); } /* Body/Large/Regular (Figma 76:19640) */
 
 /* ---------- Classics (Figma 77:2150) ---------- */
@@ -779,7 +782,9 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 @media (min-width: 1100px) {
   .page-hero--tour .page-hero__content { display: grid; grid-template-columns: minmax(0, 1fr) 548px; column-gap: var(--spacing-4xl); row-gap: var(--spacing-3xl); align-items: end; }
   .page-hero--tour .section-head__title { grid-column: 1 / -1; }
-  .page-hero--tour .page-hero__intro { max-width: none; }
+  .page-hero--tour .page-hero__content { row-gap: var(--spacing-xl); } /* title to subtitle: 24px */
+  .page-hero--tour .page-hero__intro { max-width: none; align-self: start; }
+  .page-hero--tour .page-hero__content > .section-head__title + .page-hero__intro { margin-top: 0; }
 }
 .trips { display: flex; flex-direction: column; gap: var(--spacing-md); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 1100px) { .trips { padding-inline: var(--spacing-xl); } }
