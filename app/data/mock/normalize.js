@@ -44,6 +44,8 @@ const VET_VENUES = {
   "municpal badalona sud": ["Municipal Badalona Sud"],
   "m.hospitalense": ["Municipal Hospitalense", "Hospitalense"],
   "can vila mollet": ["Can Vila, Mollet"],
+  "municipal las franquesas": ["Municipal Las Franquesas"],
+  "pujadas": ["Pujadas"],
 };
 
 // BIFL's team page doesn't say home or away. Taken by hand from bifl.es on
