@@ -252,7 +252,7 @@ body {
 .result-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-xs) var(--spacing-xl); min-height: 20px; }
 .result-card__meta { color: var(--color-text-tertiary); }
 .scoreline { display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: space-between; min-height: 64px; gap: var(--spacing-xs) var(--spacing-md); }
-.scoreline dt:nth-of-type(2) { color: #c8caf0; }
+.scoreline dt.is-them { color: var(--color-text-secondary); } /* the opponent, whichever row it is in */
 .scoreline dd { text-align: right; }
 
 .result-list { display: flex; flex-direction: column; gap: var(--spacing-sm); padding: var(--spacing-sm) 0 var(--spacing-lg); }

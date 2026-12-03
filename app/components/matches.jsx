@@ -58,8 +58,8 @@ export function MatchCard({ match, label, shortVenue = false }) {
     <DSMatchCard
       title={title}
       league={<LeagueLogo team={match.team} />}
-      // Home team on top for the first team; the veterans keep FCIC on top (as in Figma).
-      type={match.team === "first" && isAway(match) ? "Away" : "Home"}
+      // Home team on top, away team below (card-teams Home / Away), for both teams.
+      type={isAway(match) ? "Away" : "Home"}
       us={US}
       them={{ name: them.name, crest: them.crest }}
       info={[
@@ -89,6 +89,7 @@ export function ResultCard({ team, results }) {
     <ResultsCard
       title={title}
       meta={meta}
+      type={isAway(latest) ? "Away" : "Home"}
       us={{ name: US.name, crest: US.crest, goals: g.us }}
       them={{ name: them.name, crest: them.crest, goals: g.them }}
       scorers={scorersLine(t, latest)}

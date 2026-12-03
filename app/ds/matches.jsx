@@ -116,9 +116,10 @@ export function Scorers({ label, names }) {
 
 /**
  * results-card (home page). title: "FIRST TEAM · BIFL"; meta: "Matchday 10 · 22 Nov · Montañesa";
+ * type: "Home" | "Away" (FCIC's side; the home team is listed first, as in card-teams);
  * us / them: { name, crest, goals }; list: [{ id, date, team: { name, crest }, away, awayLabel, home, awayGoals, badge }]
  */
-export function ResultsCard({ title, meta, us, them, scorers, list, empty }) {
+export function ResultsCard({ title, meta, type = "Home", us, them, scorers, list, empty }) {
   return (
     <article className="result-card glass glass--default">
       <div className="result-card__top">
@@ -128,8 +129,13 @@ export function ResultsCard({ title, meta, us, them, scorers, list, empty }) {
         </div>
         {us ? (
           <dl className="scoreline">
-            <dt className="t-heading-m"><TeamLogo src={us.crest} />{us.name}</dt><dd className="t-heading-m">{us.goals}</dd>
-            <dt className="t-heading-s"><TeamLogo src={them.crest} />{them.name}</dt><dd className="t-heading-m">{them.goals}</dd>
+            {(type === "Away" ? [them, us] : [us, them]).map((team) => {
+              const isUs = team === us;
+              return [
+                <dt key={`${team.name}-n`} className={isUs ? "t-heading-m" : "t-heading-s is-them"}><TeamLogo src={team.crest} />{team.name}</dt>,
+                <dd key={`${team.name}-g`} className="t-heading-m">{team.goals}</dd>,
+              ];
+            })}
           </dl>
         ) : <p className="t-body-m muted">{empty}</p>}
         {scorers}
