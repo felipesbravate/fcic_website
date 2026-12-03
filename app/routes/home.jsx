@@ -43,7 +43,7 @@ export default function Home() {
 
         <div className="hero__content">
           <div className="hero__intro">
-            <h1 className="hero__title t-display-l">
+            <h1 className="hero__title t-page-header-xl">
               <span>{h.hero[0]}</span>
               <span>{h.hero[1]}</span>
               <span className="accent">{h.hero[2]}</span>

@@ -25,7 +25,7 @@ export default function History() {
           <div className="history-hero">
             <div className="history-hero__title">
               <Eyebrow className="dash--long">{H.eyebrow[lang]}</Eyebrow>
-              <h1 className="t-display-l">{pre}<span className="accent">{accent}</span></h1>
+              <h1 className="t-page-header-xl">{pre}<span className="accent">{accent}</span></h1>
             </div>
             <figure className="quote-card glass glass--default">
               <img src="/assets/rai-founder.webp" width="104" height="104" alt="Rai" />

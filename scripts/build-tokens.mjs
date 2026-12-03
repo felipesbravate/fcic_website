@@ -26,6 +26,7 @@ export function buildTokensCss(t) {
   L.push("", "  /* Typography. Figma font/display = Archivo Black, loaded as its own family. */");
   L.push(`  --font-display: "${t.fonts["font/display"]}", "${t.fonts["font/body"]}", system-ui, sans-serif;`);
   L.push(`  --font-body: "${t.fonts["font/body"]}", system-ui, sans-serif;`);
+  L.push(`  --font-page-header: "${t.fonts["font/page_header"]}", "${t.fonts["font/display"]}", system-ui, sans-serif;`);
   L.push("  --display-weight: 400;", "  --display-stretch: 100%;");
   L.push("", "  /* Effect styles */");
   for (const [k, v] of Object.entries(t.effects)) L.push(`  --effect-${slug(k)}: ${v};`);
@@ -44,7 +45,7 @@ export function buildTokensCss(t) {
       `letter-spacing: ${ls}`,
     ];
     // Display and heading copy is set in capitals in Figma; the site's copy isn't, so transform it.
-    if (tcase || fam === "display") decl.push("text-transform: uppercase");
+    if (tcase || fam !== "body") decl.push("text-transform: uppercase");
     L.push(`.${cls} { ${decl.join("; ")}; }`);
   }
   return L.join("\n") + "\n";

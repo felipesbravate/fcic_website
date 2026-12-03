@@ -110,7 +110,7 @@ export function PageHero({ page, current = page, eyebrow, title, aside, classNam
   const head = (
     <div className="section-head__title">
       {eyebrow}
-      <h1 className="t-display-m">{title}</h1>
+      <h1 className="t-page-header-l">{title}</h1>
     </div>
   );
   return (

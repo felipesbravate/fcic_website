@@ -5,3 +5,6 @@ build/
 .env.local
 .DS_Store
 *.log
+
+# Page header font (Maple Street W00, Monotype): not committed until the web licence is confirmed
+public/fonts/MapleStreet*
