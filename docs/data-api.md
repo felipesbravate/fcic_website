@@ -47,7 +47,7 @@ these exact shapes from the snapshot; use it as the reference.
   "venue": { "name": "Camp Futbol Canyelles", "short": "Canyelles" },  // or null
   "status": "played",                // "played" | "scheduled"
   "score": { "home": 3, "away": 1 }, // home-first; null until played
-  "scorers": [{ "name": "Cesar R", "goals": 2 }]  // FCIC scorers, may be []
+  "scorers": [{ "name": "Roger", "goals": 2, "penalties": 1 }]  // FCIC scorers, may be []; penalties optional
 }
 ```
 

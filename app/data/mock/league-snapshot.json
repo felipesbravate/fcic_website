@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-02T10:35:00.000Z",
-  "note": "Re-checked 2 Dec 2026 10:35 UTC by hand (cloud fetcher is blocked): AEC84 via Felipe's Chrome, BIFL via web reader on 1 Dec. AEC84 now shows the 29 Nov result (V. Hospitalense B 2–3) and a 10-matchday table. Scorers for that game come from Felipe (manual-results.json). 3 Dec 2026: veterans matchdays 1, 2, 4 and 5 added from the AEC84 calendar (read in a browser); matchday 3 vs V. Guineueta has no score on AEC84. Veterans fixtures for matchdays 12-34 added from the AEC84 calendar the same day.",
+  "note": "Re-checked 2 Dec 2026 10:35 UTC by hand (cloud fetcher is blocked): AEC84 via Felipe's Chrome, BIFL via web reader on 1 Dec. AEC84 now shows the 29 Nov result (V. Hospitalense B 2–3) and a 10-matchday table. Scorers for that game come from Felipe (manual-results.json). 3 Dec 2026: veterans matchdays 1, 2, 4 and 5 added from the AEC84 calendar (read in a browser); matchday 3 vs V. Guineueta has no score on AEC84. Veterans fixtures for matchdays 12-34 added from the AEC84 calendar the same day. Veterans scorers for matchdays 1-11 from the club's post-match posts (Figma Social Media file), 3 Dec 2026.",
   "teams": {
     "primerEquip": {
       "league": "BIFL",
@@ -637,7 +637,22 @@
           "venue": "mun/canyelles",
           "played": true,
           "score": "5–4",
-          "outcome": "W"
+          "outcome": "W",
+          "scorers": [
+            {
+              "name": "Roger",
+              "goals": 2
+            },
+            {
+              "name": "André",
+              "goals": 2,
+              "penalties": 1
+            },
+            {
+              "name": "Alexis",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-11-15",
@@ -650,7 +665,17 @@
           "venue": "m.parc esportiu tenes lliça dámunt",
           "played": true,
           "score": "3–3",
-          "outcome": "D"
+          "outcome": "D",
+          "scorers": [
+            {
+              "name": "André",
+              "goals": 2
+            },
+            {
+              "name": "Roger",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-11-08",
@@ -663,7 +688,13 @@
           "venue": "mun/canyelles",
           "played": true,
           "score": "1–1",
-          "outcome": "D"
+          "outcome": "D",
+          "scorers": [
+            {
+              "name": "João",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-11-01",
@@ -676,7 +707,17 @@
           "venue": "trinidad vieja",
           "played": true,
           "score": "2–2",
-          "outcome": "D"
+          "outcome": "D",
+          "scorers": [
+            {
+              "name": "André",
+              "goals": 1
+            },
+            {
+              "name": "Guille",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-10-25",
@@ -689,7 +730,18 @@
           "venue": "municpal badalona sud",
           "played": true,
           "score": "0–3",
-          "outcome": "W"
+          "outcome": "W",
+          "scorers": [
+            {
+              "name": "Roger",
+              "goals": 2,
+              "penalties": 1
+            },
+            {
+              "name": "Candy",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-10-18",
@@ -702,7 +754,13 @@
           "venue": "mun/canyelles",
           "played": true,
           "score": "1–3",
-          "outcome": "L"
+          "outcome": "L",
+          "scorers": [
+            {
+              "name": "Roger",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-10-11",
@@ -715,7 +773,17 @@
           "venue": "pujadas",
           "played": true,
           "score": "2–5",
-          "outcome": "W"
+          "outcome": "W",
+          "scorers": [
+            {
+              "name": "André",
+              "goals": 4
+            },
+            {
+              "name": "Luisfer",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-09-27",
@@ -728,7 +796,17 @@
           "venue": "municipal las franquesas",
           "played": true,
           "score": "1–2",
-          "outcome": "W"
+          "outcome": "W",
+          "scorers": [
+            {
+              "name": "Alex",
+              "goals": 1
+            },
+            {
+              "name": "Cedric",
+              "goals": 1
+            }
+          ]
         },
         {
           "date": "2026-09-20",
@@ -741,7 +819,21 @@
           "venue": "mun/canyelles",
           "played": true,
           "score": "3–2",
-          "outcome": "W"
+          "outcome": "W",
+          "scorers": [
+            {
+              "name": "Raul",
+              "goals": 1
+            },
+            {
+              "name": "Candy",
+              "goals": 1
+            },
+            {
+              "name": "André",
+              "goals": 1
+            }
+          ]
         }
       ],
       "nextMatches": [

@@ -36,7 +36,13 @@ export function DataNotice({ result, team }) {
 /** "Goals: Cesar R ×2 · Candy" for the results-row, or null. */
 function scorersText(t, match) {
   if (!match.scorers?.length) return null;
-  return `${t.scorers}: ${match.scorers.map((s) => s.name + (s.goals > 1 ? ` ×${s.goals}` : "")).join(" · ")}`;
+  // "Roger ×2 (1 P)": goals, then penalties among them, as in the club's posts.
+  const one = (s) => {
+    const n = s.name + (s.goals > 1 ? ` ×${s.goals}` : "");
+    if (!s.penalties) return n;
+    return `${n} (${s.goals > 1 ? `${s.penalties} ` : ""}P)`;
+  };
+  return `${t.scorers}: ${match.scorers.map(one).join(" · ")}`;
 }
 
 
