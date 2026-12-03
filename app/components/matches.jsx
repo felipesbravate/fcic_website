@@ -5,7 +5,7 @@ import { LEAGUES } from "../content/club.js";
 import { isAway, opponent, outcome, ourStanding, tableWindow } from "../data/selectors.js";
 import {
   League, LeagueTable as DSLeagueTable, MatchCard as DSMatchCard, ResultsCard, ResultsRow as DSResultsRow,
-  Scorers as DSScorers, StandingCard as DSStandingCard, Button,
+  StandingCard as DSStandingCard, Button,
 } from "../ds/index.js";
 
 const RESULT_TYPE = { win: "Win", draw: "Draw", loss: "Loss" };
@@ -39,11 +39,6 @@ function scorersText(t, match) {
   return `${t.scorers}: ${match.scorers.map((s) => s.name + (s.goals > 1 ? ` ×${s.goals}` : "")).join(" · ")}`;
 }
 
-function scorersLine(t, match) {
-  if (!match.scorers?.length) return null;
-  const names = match.scorers.map((s) => s.name + (s.goals > 1 ? ` ×${s.goals}` : "")).join(" · ");
-  return <DSScorers label={t.scorers} names={names} />;
-}
 
 const goals = (m) => ({ us: m.home.isUs ? m.score.home : m.score.away, them: m.home.isUs ? m.score.away : m.score.home });
 
@@ -92,7 +87,6 @@ export function ResultCard({ team, results }) {
       type={isAway(latest) ? "Away" : "Home"}
       us={{ name: US.name, crest: US.crest, goals: g.us }}
       them={{ name: them.name, crest: them.crest, goals: g.them }}
-      scorers={scorersLine(t, latest)}
       list={rest.slice(0, 3).map((m) => {
         const o = outcome(m);
         const opp = opponent(m);
