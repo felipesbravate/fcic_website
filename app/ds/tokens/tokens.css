@@ -141,8 +141,8 @@
 }
 
 /* Text styles: one class per Figma text style, e.g. Heading/M -> .t-heading-m */
-.t-page-header-xl { font-family: var(--font-page-header); font-weight: 400; font-size: 80px; line-height: 72px; letter-spacing: 0.02em; text-transform: uppercase; }
-.t-page-header-l { font-family: var(--font-page-header); font-weight: 400; font-size: 72px; line-height: 64px; letter-spacing: 0.02em; text-transform: uppercase; }
+.t-page-header-xl { font-family: var(--font-page-header); font-weight: 400; font-size: 80px; line-height: 64px; letter-spacing: 0.02em; text-transform: uppercase; }
+.t-page-header-l { font-family: var(--font-page-header); font-weight: 400; font-size: 72px; line-height: 56px; letter-spacing: 0.02em; text-transform: uppercase; }
 .t-display-giant { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: 320px; line-height: 296px; letter-spacing: -0.01em; text-transform: uppercase; }
 .t-display-xl { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: 104px; line-height: 96px; letter-spacing: -0.01em; text-transform: uppercase; }
 .t-display-l { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: 72px; line-height: 72px; letter-spacing: -0.01em; text-transform: uppercase; }
