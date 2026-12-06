@@ -9,6 +9,7 @@ export default {
   homeTeam: { first: "Primer equipo", vets: "Veteranos" },
   teamPick: "Equipo",
   season: "Temporada 2026-27",
+  seasonPick: "Temporada",
   sponsors: "Patrocinadores",
   date: "Fecha",
   time: "Hora",

@@ -5,7 +5,7 @@ import { pageMeta } from "../lib/meta.js";
 import { pagePath } from "../routes-meta.js";
 import { useLang, useT } from "../i18n/index.js";
 import { NATIONALITIES } from "../content/club.js";
-import { PageShell, TopNav } from "../components/layout.jsx";
+import { PageShell, SeasonDropdown, TopNav } from "../components/layout.jsx";
 import { CaptainIcon, Flag, PlayerTiny } from "../components/players.jsx";
 import { BackNav } from "../ds/index.js";
 import NotFound from "./not-found.jsx";
@@ -50,6 +50,8 @@ export default function Player() {
             </div>
 
             {p.stats && (
+              <div className="player-stats">
+              <SeasonDropdown size="Small" />
               <section className="stats-card" aria-labelledby="stats-title">
                 <h2 id="stats-title" className="t-overline-eyebrow dash dash--wide">{t.stats}</h2>
                 <dl className="stats-card__list">
@@ -58,6 +60,7 @@ export default function Player() {
                   ))}
                 </dl>
               </section>
+              </div>
             )}
 
             <section className="profile-card glass glass--default" aria-labelledby="profile-title">

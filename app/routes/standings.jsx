@@ -3,7 +3,7 @@ import { data, TEAMS } from "../data/index.js";
 import { runClientLoader, runLoader } from "../lib/route-data.js";
 import { pageMeta } from "../lib/meta.js";
 import { useT } from "../i18n/index.js";
-import { Eyebrow, PageHero, PageShell, TeamSwitch } from "../components/layout.jsx";
+import { Eyebrow, PageHero, PageShell, SeasonDropdown, TeamSwitch } from "../components/layout.jsx";
 import { DataNotice, LeagueLogo, LeagueTable, StandingsSummary } from "../components/matches.jsx";
 
 const load = async () => {
@@ -26,7 +26,7 @@ export default function Standings() {
   return (
     <PageShell teamSwitch>
       <PageHero page="standings" eyebrow={eyebrows} title={t.meta.standings.title} aside={logos}>
-        <TeamSwitch />
+        <div className="page-hero__actions"><TeamSwitch /><SeasonDropdown /></div>
       </PageHero>
 
       <main id="main">

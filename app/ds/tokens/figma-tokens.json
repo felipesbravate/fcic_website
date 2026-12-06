@@ -84,7 +84,10 @@
     "brand/blue": "navy/600",
     "brand/yellow": "yellow/500",
     "brand/red": "red/500",
-    "brand/white": "neutral/white"
+    "brand/white": "neutral/white",
+    "surface/blue-pressed": "navy/500",
+    "border/blue": "lavender/300",
+    "text/blue": "lavender/100"
   },
   "spacing": {
     "spacing/none": 0,

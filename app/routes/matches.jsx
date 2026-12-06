@@ -4,7 +4,7 @@ import { byMonth } from "../data/selectors.js";
 import { runClientLoader, runLoader } from "../lib/route-data.js";
 import { pageMeta } from "../lib/meta.js";
 import { useT } from "../i18n/index.js";
-import { Eyebrow, PageHero, PageShell, SectionTitle, TeamSwitch } from "../components/layout.jsx";
+import { Eyebrow, PageHero, PageShell, SeasonDropdown, SectionTitle, TeamSwitch } from "../components/layout.jsx";
 import { DataNotice, LeagueLogo, MatchCard, ResultsByMonth } from "../components/matches.jsx";
 
 const load = async () => {
@@ -23,7 +23,7 @@ export default function Matches() {
   return (
     <PageShell teamSwitch>
       <PageHero page="matches" eyebrow={<Eyebrow>{t.season}</Eyebrow>} title={t.meta.matches.title}>
-        <TeamSwitch />
+        <div className="page-hero__actions"><TeamSwitch /><SeasonDropdown /></div>
       </PageHero>
 
       <main id="main">

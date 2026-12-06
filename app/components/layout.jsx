@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { LANGS, pagePath } from "../routes-meta.js";
 import { useLang, useT } from "../i18n/index.js";
 import { CONTACT, SPONSORS } from "../content/club.js";
-import { Eyebrow, Footer as DSFooter, LinkProvider, TopNav as DSTopNav } from "../ds/index.js";
+import { Dropdown, Eyebrow, Footer as DSFooter, LinkProvider, TopNav as DSTopNav } from "../ds/index.js";
 
 export { Eyebrow };
 
@@ -90,6 +90,18 @@ export function TeamSwitch() {
       <label htmlFor="team-vets">{t.team.vets}</label>
     </div>
   );
+}
+
+// Seasons the data covers. Only 2026-27 so far: add the past ones here when
+// the API serves them (the label comes from the i18n season string).
+const SEASONS = ["2026-27"];
+
+/** Season dropdown (DS dropdown). size: "Medium" in page heroes, "Small" on player pages. */
+export function SeasonDropdown({ size = "Medium" }) {
+  const t = useT();
+  const [season, setSeason] = useState(SEASONS[0]);
+  const options = SEASONS.map((s) => ({ value: s, label: t.season.replace("2026-27", s) }));
+  return <Dropdown size={size} options={options} value={season} onChange={setSeason} ariaLabel={t.seasonPick} />;
 }
 
 /** Skip link + optional team radios + page + footer. */

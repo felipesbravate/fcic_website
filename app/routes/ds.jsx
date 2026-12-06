@@ -5,7 +5,7 @@ import {
   ActionLink, BackNav, Button, CaptainIcon, CardTeams, Divider, Escudo, Eyebrow, Footer, GenericCrest,
   LaNostraBirra, Label, LanguageSwitcher, League, LeagueTable, MatchCard, PlayerCard, PlayerCardCountry,
   PlayerCardName, PlayerMedium, PlayerSmall, PlayerTiny, Result, ResultBadge, ResultsCard, ResultsRow,
-  Scorers, StandingCard, StandingItem, Text, TopNav, textStyleClass,
+  Scorers, StandingCard, Dropdown, StandingItem, Text, TopNav, textStyleClass,
 } from "../ds/index.js";
 
 export const meta = () => [{ title: "Design system · FCIC" }, { name: "robots", content: "noindex" }];
@@ -65,6 +65,15 @@ export default function DesignSystem() {
               <ActionLink variant={v} size="Small" href="#" selected={false}>Unselected</ActionLink>
             </Row>
           ))}
+        </Section>
+
+        <Section title="Dropdown">
+          <Row>
+            {["Medium", "Small", "Tiny"].map((sz) => (
+              <Dropdown key={sz} size={sz} value="a" ariaLabel="Example" options={[{ value: "a", label: "Option A" }, { value: "b", label: "Option B" }, { value: "c", label: "Disabled", disabled: true }]} />
+            ))}
+            <Dropdown disabled value="a" options={[{ value: "a", label: "Disabled" }]} />
+          </Row>
         </Section>
 
         <Section title="Controls and primitives">

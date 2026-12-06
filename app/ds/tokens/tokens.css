@@ -85,6 +85,9 @@
   --color-brand-yellow: var(--yellow-500);
   --color-brand-red: var(--red-500);
   --color-brand-white: var(--neutral-white);
+  --color-surface-blue-pressed: var(--navy-500);
+  --color-border-blue: var(--lavender-300);
+  --color-text-blue: var(--lavender-100);
 
   /* Spacing, radius and control sizes */
   --spacing-none: 0;

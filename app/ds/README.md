@@ -42,6 +42,7 @@ fails if the CSS is out of date.
 | Divider (22:178) | `Divider` | |
 | dash-ornament (14:355) | `Dashed`, `Eyebrow` | `tone`: yellow, red |
 | back-nav (123:639) | `BackNav` | |
+| dropdown (175:840), dropdown-item (175:865), dropdown-menu (175:893) | `Dropdown`, `DropdownItem` | `size`: Medium, Small, Tiny · `options`, `value`, `onChange`, `disabled`. Hover, Pressed, Focus are CSS states; Open is the open menu |
 | icon (114:4759) | `CaptainIcon` | `size`: Small, Large |
 | Top-nav (80:723) | `TopNav` | `active` (Figma: Active=Home) |
 | Footer (110:3566) | `Footer` | Surface Desktop / Mobile follows the screen width |
