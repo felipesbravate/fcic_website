@@ -1,5 +1,5 @@
 // 05 · Matches & results: card-teams (132:997), Match card (15:885),
-// result (49:745), result-badge (22:171), results-row (49:761), results-card (28:531).
+// result (49:745), result-score (183:1014), result-badge (22:171), results-row (49:761), results-card (28:531).
 // Props are plain values; mapping data to them happens in app/components.
 import { Dashed, Label } from "./controls.jsx";
 import { GenericCrest, TeamLogo } from "./brand.jsx";
@@ -105,8 +105,24 @@ export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, f
         <span className="results-row__away t-heading-s"><TeamLogo src={away.crest} />{away.name}</span>
       </div>
       <p className="results-row__ground t-body-s">{ground}</p>
+      {/* Breakpoint=Mobile: one line per team (crest, name that wraps, result-score), goals below */}
+      <div className="results-row__teams">
+        {[[home, result.homeScore], [away, result.awayScore]].map(([team, score], i) => (
+          <p key={i} className={cx("results-row__team", team === fcic && "is-us")}>
+            <TeamLogo src={team.crest} />
+            <span className="results-row__name">{team.name}</span>
+            <ResultScore type={result.type} score={score} />
+          </p>
+        ))}
+      </div>
+      {scorers && <p className="results-row__goals t-overline-tiny">{scorers}</p>}
     </li>
   );
+}
+
+/** result-score (183:1014): one team's goals in a 28px square. type: "Win" | "Draw" | "Loss". */
+export function ResultScore({ type, score }) {
+  return <span className={`result-score result-score--${RESULT_TYPE[type]} t-heading-xs`}>{score}</span>;
 }
 
 /** Goal scorers line under a result (no Figma design yet). */

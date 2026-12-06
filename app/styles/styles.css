@@ -53,12 +53,12 @@ body {
 
 /* Phones: scale the big display styles down */
 @media (max-width: 767px) {
-  .t-page-header-xl { font-size: 48px; line-height: 40px; } /* phones: Figma has no mobile size; same 0.8 line-height ratio */
+  .t-page-header-xl { font-size: 48px; line-height: 38.4px; } /* mobile frames: Maple Street 48/38.4 */
   .t-page-header-l { font-size: 40px; line-height: 32px; }
   .t-display-l  { font-size: 48px; line-height: 48px; }
-  .t-display-m  { font-size: 34px; line-height: 34px; }
-  .t-heading-xl { font-size: 32px; line-height: 32px; }
-  .t-heading-l  { font-size: 30px; line-height: 30px; }
+  .t-display-m  { font-size: 48px; line-height: 48px; } /* mobile frames: position "3rd" at 48 */
+  .t-heading-xl { font-size: 30px; line-height: 30px; } /* mobile CTA title (Archivo Black 30) */
+  .t-heading-l  { font-size: 28px; line-height: 28px; } /* mobile frames use Heading/M for section titles */
 }
 
 /* ---------- dash-ornament + eyebrow ---------- */
@@ -206,7 +206,33 @@ body {
 }
 @media (max-width: 1099px) {
   .topnav__right { display: contents; }
+  /* Top-nav Surface=Mobile (80:723): 20/16/8 padding, logo + language menu, links row */
+  .topnav { padding: var(--spacing-lg) var(--spacing-md) var(--spacing-xs); }
+  .topnav .lang { display: none; }
 }
+@media (min-width: 1100px) { .lang-menu { display: none; } }
+
+/* Language switcher Surface=Mobile (193:2980): current language + chevron, opens a dropdown-menu */
+.lang-menu { position: relative; flex: none; }
+.lang-menu > summary {
+  display: flex; align-items: center; gap: var(--spacing-2xs); padding: var(--spacing-2xs);
+  list-style: none; cursor: pointer;
+  background: var(--color-surface-glass-strong); border: 1px solid var(--color-border-default); border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+}
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu__current {
+  display: flex; align-items: center; height: var(--size-control-xs); padding: 0 var(--spacing-xs); border-radius: var(--radius-full);
+  background: var(--color-surface-accent); color: var(--color-text-on-accent);
+  font-size: 10px; line-height: 10px; letter-spacing: 0.2px; font-weight: 500; /* Button Primary Tiny */
+}
+.lang-menu .chevron { flex: none; transition: transform .15s; }
+.lang-menu[open] > summary { background: var(--color-surface-raised); border-color: var(--color-border-blue); }
+.lang-menu[open] .chevron { transform: rotate(180deg); color: var(--color-text-blue); }
+.lang-menu > summary:focus-visible { outline: none; border-color: var(--color-border-blue); box-shadow: inset 0 0 0 1px var(--color-border-blue); }
+.lang-menu .lang-menu__list { width: 100%; z-index: 30; }
+.lang-menu__list .dropdown-item { width: 100%; }
+.dropdown-item[aria-current="true"] { background: var(--color-surface-brand); color: var(--color-text-blue); }
 
 /* ---------- Match card ---------- */
 .match-card { display: flex; flex-direction: column; gap: var(--spacing-sm); padding: var(--spacing-lg); }
@@ -443,7 +469,7 @@ body {
 .page-hero__league { display: flex; flex: none; }
 .page-hero__league img { width: auto; height: 64px; }
 .page-hero__league.only-first img { height: 32px; }
-@media (max-width: 767px) { .page-hero__head { gap: var(--spacing-xl); } .page-hero__league img { height: 48px; } .page-hero__league.only-first img { height: 24px; } }
+@media (max-width: 767px) { .page-hero__head { gap: var(--spacing-3xl); } .page-hero__league img { height: 48px; } .page-hero__league.only-first img { height: 24px; } }
 
 .grid-3 { display: grid; gap: var(--spacing-xl); }
 @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); } }
@@ -755,7 +781,7 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 
 /* ---------- Shared hero intro (Classics, On Tour, Nostra Birra): Body/Large/Regular ---------- */
 /* Title to subtitle: 24px (Figma 76:19640); the hero keeps its larger gap for everything else */
-.page-hero__content > .section-head__title + .page-hero__intro { margin-top: calc(var(--spacing-xl) - var(--spacing-2xl)); }
+.page-hero__content > .section-head__title + .page-hero__intro { margin-top: calc(var(--spacing-xl) - var(--spacing-3xl)); } /* title to subtitle: 24 */
 @media (min-width: 768px) { .page-hero__content > .section-head__title + .page-hero__intro { margin-top: calc(var(--spacing-xl) - var(--spacing-3xl)); } }
 .page-hero__intro { max-width: 640px; margin: 0; font-size: 16px; line-height: 20px; letter-spacing: 0.8px; font-weight: 400; color: var(--color-text-body); } /* Body/Large/Regular (Figma 76:19640) */
 
@@ -979,3 +1005,139 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 .player-stats { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-md); }
 .player-stats > .stats-card { align-self: stretch; }
 @media (max-width: 1023px) { .player-stats { align-items: flex-start; } } /* phone frame (68:2167): left-aligned */
+
+/* ===================================================================
+   Surface=Mobile / Breakpoint=Mobile variants (DS, 6 Dec 2026) and the
+   375px frames of "FCIC new site". Desktop rules above stay as they are.
+   =================================================================== */
+
+/* result-score (183:1014): 28px square, Heading/XS */
+.result-score {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--radius-sm);
+  background: var(--color-surface-glass-strong); color: var(--color-text-primary);
+}
+.result-score--win { background: var(--color-surface-positive); }
+.result-score--loss { background: var(--color-surface-negative); }
+
+/* results-row Breakpoint=Mobile (49:761) */
+.results-row__teams, .results-row__goals { display: none; }
+@media (max-width: 899px) {
+  .results-row {
+    grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+  .results-row__match { display: none; }
+  .results-row__ground { align-self: center; }
+  .results-row__teams { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+  .results-row__team { display: flex; align-items: center; gap: var(--spacing-xs); min-height: 28px; }
+  .results-row__name {
+    flex: 1; min-width: 0; overflow-wrap: anywhere;
+    font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch);
+    font-size: 16px; line-height: 16px; letter-spacing: -0.01em; text-transform: uppercase; /* Heading/XS */
+    color: var(--color-text-tertiary);
+  }
+  .results-row__team.is-us .results-row__name { color: var(--color-text-primary); }
+  /* Where=Home: FCIC first in Heading/S, the opponent in text/secondary, 12px crest gap */
+  .results-row:not(.results-row--away) .results-row__team { gap: var(--spacing-sm); }
+  .results-row:not(.results-row--away) .results-row__team.is-us .results-row__name { font-size: 20px; line-height: 20px; } /* Heading/S */
+  .results-row:not(.results-row--away) .results-row__team:not(.is-us) .results-row__name { color: var(--color-text-secondary); }
+  .results-row__goals { grid-column: 1 / -1; display: block; color: var(--color-text-tertiary); }
+}
+
+@media (max-width: 767px) {
+  /* Match card Surface=Mobile (15:885): 16px padding; card-teams Mobile: Heading/S + Heading/XS */
+  .match-card { padding: var(--spacing-md); }
+  .match-card__team .t-heading-m { font-size: 20px; line-height: 20px; }
+  .match-card__team .t-heading-s { font-size: 16px; line-height: 16px; }
+  .match-card__team--away { gap: var(--spacing-sm); }
+  .match-card .league { height: 14px; width: auto; }
+  .match-card .league[src*="aec84"] { height: 24px; }
+  .match-info { grid-template-columns: 100px 100px minmax(0, 1fr); }
+  .match-info > div:nth-child(3) { grid-column: auto; border-left: 1px solid var(--color-border-strong); padding-inline: var(--spacing-sm); }
+
+  /* results-card Surface=Mobile (28:531) */
+  .result-card__top { padding: var(--spacing-md); }
+  .result-card__head { flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); min-height: 0; }
+  .scoreline { min-height: 56px; }
+  .scoreline dt.t-heading-m, .scoreline dd { font-size: 20px; line-height: 24px; } /* Heading/S */
+  .scoreline dt.t-heading-s { font-size: 16px; line-height: 16px; } /* Heading/XS */
+  .scoreline dt { display: flex; align-items: center; gap: var(--spacing-sm); }
+  .result-list { gap: var(--spacing-sm); padding: var(--spacing-sm) 0 var(--spacing-lg); }
+  .result-list li { grid-template-columns: 46px minmax(0, 1fr) auto 24px; grid-template-rows: auto auto; row-gap: var(--spacing-2xs); column-gap: var(--spacing-sm); padding: 0 var(--spacing-md); }
+  .result-list__date { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+  .result-list li:has(.tag) .result-list__date { grid-row: 1; align-self: end; }
+  .result-list__team { display: contents; }
+  .result-list__team .team-crest, .result-list__team .crest-generic { display: none; } /* no crest in the Mobile list */
+  .result-list__team > span:first-of-type { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .result-list__team .tag { grid-column: 1; grid-row: 2; justify-self: start; }
+  .result-list__score { grid-column: 3; grid-row: 1 / 3; }
+  .result-list .badge { grid-column: 4; grid-row: 1 / 3; }
+}
+
+@media (max-width: 767px) {
+  /* Home and inner pages, 375 frames: 24px between a section's header and its content */
+  .section { gap: var(--spacing-xl); }
+  .section-head { flex-wrap: nowrap; align-items: center; }
+  .section-head__title { min-width: 0; }
+  .grid-2 { gap: var(--spacing-md); }
+  /* standing-card Surface=Mobile (195:1151): Display/M rank */
+  .standing-card .t-display-m { font-size: 52px; line-height: 48px; }
+  .standing-card__summary { gap: var(--spacing-md); }
+  /* Tradition tiles: 343x320, 16px apart */
+  .tiles { gap: var(--spacing-md); }
+  .tile { aspect-ratio: auto; height: 320px; min-height: 0; gap: var(--spacing-2xl); }
+  /* CTA: 32px padding, 24px gap */
+  .cta { padding: var(--spacing-2xl); gap: var(--spacing-xl); }
+  /* Footer Surface=Mobile: sponsor rows 8px apart */
+  .sponsors__list { row-gap: var(--spacing-xs); }
+}
+
+@media (max-width: 767px) {
+  /* Inner pages (375 frames): hero content 40/16 with 40px gaps; sections start right under
+     the hero and sit 40px apart (no top padding) */
+  .page-hero__content { gap: var(--spacing-3xl); padding: var(--spacing-3xl) var(--spacing-md); }
+  .page-hero ~ main .section { padding-top: 0; }
+  .month { gap: var(--spacing-md); }
+  /* Matches / Standings actions: team switch, then the season dropdown full width */
+  .page-hero__actions { flex-direction: column; align-items: stretch; gap: var(--spacing-sm); }
+  .page-hero__actions .team-switch { align-self: flex-start; }
+  .page-hero__actions .dropdown__button { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 767px) {
+  .squad-group { padding-bottom: var(--spacing-2xl); } /* Squad 375: position groups 32px apart */
+  .page-hero__league img { height: 40px; } /* Standings 375: AEC84 logo 33x40 */
+}
+@media (max-width: 767px) {
+  /* History 375 (230:34565): hero 40/16 padding, title then the quote card 24px below */
+  .history-hero { gap: var(--spacing-xl); padding: var(--spacing-3xl) var(--spacing-md); }
+  .quote-card { gap: var(--spacing-xl); padding: var(--spacing-md); max-width: none; }
+  .quote-card img { width: 80px; height: 80px; }
+}
+@media (max-width: 767px) {
+  /* On Tour 375 (229:34946): hero 24/16/32 with 32px gaps; stats 2x2 at 16/20; trips as a row with the year cell on the right */
+  .page-hero--tour .page-hero__content { gap: var(--spacing-2xl); padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl); }
+  .page-hero--tour .page-hero__intro { margin-top: calc(var(--spacing-xl) - var(--spacing-2xl)); }
+  .tour-stats > div { padding: var(--spacing-md) var(--spacing-lg); }
+  .trip { flex-direction: row; }
+  .trip__route { flex: 1; flex-wrap: wrap; gap: var(--spacing-sm) var(--spacing-md); padding: var(--spacing-md); }
+  .trip__route > .trip__cell--to { flex: 1 0 100%; }
+  .trip__value { font-size: 16px; line-height: 16px; letter-spacing: -0.16px; } /* Heading/XS */
+  .trip__year { flex: 0 0 75px; flex-direction: column; justify-content: center; padding: var(--spacing-md); border-top: 0; border-left: 1px solid var(--color-border-default); }
+  /* Player 375 (68:2167): season dropdown at Medium size above the stats card */
+  .player-stats .dropdown--sm .dropdown__button { height: var(--size-control-md); padding: 0 var(--spacing-md); gap: var(--spacing-xs); font-size: 16px; line-height: 20px; letter-spacing: 0.8px; }
+  .player-stats .dropdown--sm .dropdown__chevron { width: 16px; height: 16px; }
+}
+@media (max-width: 767px) {
+  /* La Nostra Birra 375 (229:38546): content right under the hero, blocks 40px apart, notes 16px apart */
+  .birra { gap: var(--spacing-3xl); padding: 0 var(--spacing-md); }
+  .birra-notes { gap: var(--spacing-md); }
+}
+@media (max-width: 767px) { .birra-label__logo { width: 140px !important; height: 160px !important; } } /* the size is an inline style from the DS component */
+@media (max-width: 767px) {
+  /* Player 375 (68:2167): 16px card padding, profile columns 8px apart; the hero ends at the profile card */
+  .stats-card, .profile-card { padding: var(--spacing-md); }
+  .profile-card__list { column-gap: var(--spacing-xs); }
+  .player-hero { padding-bottom: 0; }
+  .page-hero ~ main .section--more { padding-top: var(--spacing-3xl); }
+}
+@media (max-width: 767px) { .league-big { height: 40px; } .league-big[src$=".svg"] { height: 24px; } } /* Matches 375: results header league 33x40 */

@@ -19,7 +19,7 @@ export default function Birra() {
       <main id="main" className="birra">
         <section className="birra-story" aria-labelledby="birra-chapters">
           <figure className="birra-label">
-            <LaNostraBirra width={201} height={230} color="var(--color-brand-yellow)" />
+            <LaNostraBirra className="birra-label__logo" width={201} height={230} color="var(--color-brand-yellow)" />
             <figcaption className="birra-label__caption">
               <span className="t-overline-eyebrow">{B.labelEyebrow[lang]}</span>
               <span className="t-heading-l">{B.labelTitle[lang][0]}<br />{B.labelTitle[lang][1]}</span>

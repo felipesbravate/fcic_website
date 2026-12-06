@@ -1,7 +1,7 @@
-// 03 · Navigation & footer: Top-nav (80:723) and Footer (110:3566).
+// 03 · Navigation & footer: Top-nav (80:723, Surface Desktop / Mobile follows the screen width) and Footer (110:3566).
 import { DSLink } from "./link.jsx";
 import { Escudo } from "./brand.jsx";
-import { ActionLink, Divider, LanguageSwitcher } from "./controls.jsx";
+import { ActionLink, Divider, LanguageMenu, LanguageSwitcher } from "./controls.jsx";
 
 /**
  * Top-nav. links: [{ key, label, href }]; active: key of the current page;
@@ -28,6 +28,7 @@ export function TopNav({ homeHref, links, active, languages, navLabel, langLabel
         </ul>
         <LanguageSwitcher languages={languages} label={langLabel} />
       </div>
+      <LanguageMenu languages={languages} label={langLabel} />
     </nav>
   );
 }

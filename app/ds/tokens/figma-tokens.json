@@ -313,6 +313,35 @@
       "normal",
       "2px",
       "uppercase"
+    ],
+    "Brand/Wordmark/Desktop": [
+      "display",
+      400,
+      22,
+      20.2,
+      "-0.01em"
+    ],
+    "Brand/Wordmark/Mobile": [
+      "display",
+      400,
+      18,
+      18,
+      "-0.01em"
+    ],
+    "Display/Card number": [
+      "display",
+      400,
+      160,
+      96,
+      "-0.01em"
+    ],
+    "Overline/Sponsors": [
+      "body",
+      400,
+      11,
+      "normal",
+      "3.3px",
+      "uppercase"
     ]
   },
   "effects": {

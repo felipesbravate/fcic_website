@@ -1,5 +1,6 @@
 // 02 · Controls & primitives: Button, Action link, Language switcher, label,
 // Divider, dash-ornament, back-nav, icon (captain), and Text for text styles.
+import { useEffect, useRef } from "react";
 import { DSLink } from "./link.jsx";
 import { textStyleClass } from "./text-style.js";
 
@@ -54,7 +55,7 @@ export function ActionLink({ label, variant = "Primary", size = "Medium", select
 }
 
 /**
- * Language switcher (6:7): Tiny buttons, the current language as Primary.
+ * Language switcher (193:2980), Surface=Desktop: Tiny buttons, the current language as Primary.
  * languages: [{ code, href, current }]
  */
 export function LanguageSwitcher({ languages, label, className = "lang" }) {
@@ -66,6 +67,52 @@ export function LanguageSwitcher({ languages, label, className = "lang" }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** icon (193:3045): Chevron, 16px or 12px. */
+export function Chevron({ size = 16, className = "chevron" }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M14.5654 5.68186L8 11.2827L1.43457 5.68186L2.56543 4.71729L8 9.35274L13.4346 4.71729L14.5654 5.68186Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * Language switcher (193:2980), Surface=Mobile: the current language (Button Primary
+ * Tiny) and a chevron; State=Open shows a dropdown-menu with every language
+ * (dropdown-item Small, the current one Selected). Built on <details>, so it works
+ * before JS loads; JS only closes it on an outside click or Escape.
+ * languages: [{ code, href, current }]
+ */
+export function LanguageMenu({ languages, label, className = "lang-menu" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const close = (e) => {
+      const el = ref.current;
+      if (el?.open && (e.type === "keydown" ? e.key === "Escape" : !el.contains(e.target))) el.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
+  }, []);
+  const current = languages.find((l) => l.current) ?? languages[0];
+  return (
+    <details ref={ref} className={className}>
+      <summary aria-label={`${label}: ${current.code.toUpperCase()}`}>
+        <span className="lang-menu__current">{current.code.toUpperCase()}</span>
+        <Chevron />
+      </summary>
+      <ul className="dropdown-menu lang-menu__list" aria-label={label}>
+        {languages.map((l) => (
+          <li key={l.code}>
+            <DSLink className="dropdown-item dropdown-item--sm" href={l.href} hrefLang={l.code} lang={l.code}
+              aria-current={l.current ? "true" : undefined}>{l.code.toUpperCase()}</DSLink>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

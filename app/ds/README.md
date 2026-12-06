@@ -37,14 +37,15 @@ fails if the CSS is out of date.
 | la-nostra-birra (36:3610) | `LaNostraBirra` | |
 | Button (16:163) | `Button` | `label` · `variant`: Primary, Secondary, Tertiary · `size`: Medium, Small, Tiny · `disabled`. Hover, Pressed and Focus are CSS states |
 | Action link (101:3426) | `ActionLink` | `label` · `trailingIcon` · `variant` · `size` · `selected` (Selected / Unselected) |
-| Language switcher (6:7) | `LanguageSwitcher` | `languages` |
+| Language switcher (193:2980) | `LanguageSwitcher` (Surface=Desktop), `LanguageMenu` (Surface=Mobile, State=Default / Open) | `languages`. Top-nav shows the menu below 1100px |
+| icon (193:3045) | `Chevron` | `size`: 16, 12 |
 | label (37:4233) | `Label` | |
 | Divider (22:178) | `Divider` | |
 | dash-ornament (14:355) | `Dashed`, `Eyebrow` | `tone`: yellow, red |
 | back-nav (123:639) | `BackNav` | |
 | dropdown (175:840), dropdown-item (175:865), dropdown-menu (175:893) | `Dropdown`, `DropdownItem` | `size`: Medium, Small, Tiny · `options`, `value`, `onChange`, `disabled`. Hover, Pressed, Focus are CSS states; Open is the open menu |
 | icon (114:4759) | `CaptainIcon` | `size`: Small, Large |
-| Top-nav (80:723) | `TopNav` | `active` (Figma: Active=Home) |
+| Top-nav (80:723) | `TopNav` | `active`. Surface Desktop / Mobile follows the screen width (Mobile below 1100px) |
 | Footer (110:3566) | `Footer` | Surface Desktop / Mobile follows the screen width |
 | player-card (42:5140) | `PlayerCard` | `player` (photo), `number`, `captain` |
 | player-card-name (111:609) | `PlayerCardName` | `number`, `name` |
@@ -56,7 +57,8 @@ fails if the CSS is out of date.
 | Match card (15:885) | `MatchCard` | Team (First team / Veteranos) = `title` + `league` |
 | result (49:745) | `Result` | `type`: Win, Draw, Loss · `homeScore`, `awayScore` |
 | result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN |
-| results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary`, `scorers` · `where`: Home, Away |
+| results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary`, `scorers` · `where`: Home, Away. Breakpoint Mobile below 900px: one line per team with a result-score, goals below |
+| result-score (183:1014) | `ResultScore` | `type`: Win, Draw, Loss · `score` |
 | results-card (28:531) | `ResultsCard` | Team = `title` |
 | table-header (147:1614) | `TableHeader` | Surface Desktop / Mobile follows the screen width |
 | table-row (52:826) | `TableRow` (inside `LeagueTable`) | `position`, `team`, `points`, `played`, `won`, `drawn`, `lost`, `goalDifference`, `goals` · `type`: Regular, FCIC · Surface Desktop / Mobile follows the screen width |
@@ -103,3 +105,12 @@ the list's 10px gap.
 ### results-row update (2 Dec 2026)
 
 Scorers sit under the score as one Overline/Tiny line in text/tertiary ("Goals: Cesar R ×2 · Candy"), 11px below the result and centred on it; every row is 84px. Rows without scorers centre their content vertically (Felipe, 2 Dec 2026); rows with scorers keep Figma's top alignment (score at 16-52px, goals line at 63px) so the goals line fits inside the row. From 1440px the home side is 375px and the away side fills, as in Figma; on narrower screens both sides stay equal so names don't get squeezed. On phones the scorers line sits under the result in the flow.
+
+### Mobile variants (6 Dec 2026)
+
+Surface=Mobile variants of Top-nav, Language switcher, Match card, card-teams, results-card
+and standing-card, and results-row Breakpoint=Mobile, follow the screen width in CSS (block
+at the end of `app/styles/styles.css`, below 768px unless noted above). New text styles:
+Brand/Wordmark/Desktop and /Mobile, Display/Card number, Overline/Sponsors
+(`.t-brand-wordmark-desktop`, `.t-display-card-number`...). The results-card list has no
+crests on phones, as in the Mobile variant; the label ("Away") sits under the date.
