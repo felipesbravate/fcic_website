@@ -256,31 +256,31 @@
     ],
     "Label/Large": [
       "body",
-      600,
+      500,
       16,
       20,
-      "1.2px"
+      "0.8px"
     ],
     "Label/Medium": [
       "body",
-      700,
+      500,
       14,
       18,
       "0.8px"
     ],
     "Label/Small": [
       "body",
-      600,
+      500,
       12,
       16,
-      "0.8px"
+      "0.4px"
     ],
     "Label/Tiny": [
       "body",
-      600,
+      500,
       10,
       10,
-      "0.6px"
+      "0.2px"
     ],
     "Overline/Nav": [
       "body",

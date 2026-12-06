@@ -163,10 +163,10 @@
 .t-body-m-b { font-family: var(--font-body); font-weight: 600; font-size: 14px; line-height: 18px; letter-spacing: 0.8px; }
 .t-body-s { font-family: var(--font-body); font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0; }
 .t-body-s-b { font-family: var(--font-body); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0; }
-.t-label-l { font-family: var(--font-body); font-weight: 600; font-size: 16px; line-height: 20px; letter-spacing: 1.2px; }
-.t-label-m { font-family: var(--font-body); font-weight: 700; font-size: 14px; line-height: 18px; letter-spacing: 0.8px; }
-.t-label-s { font-family: var(--font-body); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.8px; }
-.t-label-xs { font-family: var(--font-body); font-weight: 600; font-size: 10px; line-height: 10px; letter-spacing: 0.6px; }
+.t-label-l { font-family: var(--font-body); font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: 0.8px; }
+.t-label-m { font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 18px; letter-spacing: 0.8px; }
+.t-label-s { font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; }
+.t-label-xs { font-family: var(--font-body); font-weight: 500; font-size: 10px; line-height: 10px; letter-spacing: 0.2px; }
 .t-overline-nav { font-family: var(--font-body); font-weight: 700; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; }
 .t-overline-eyebrow { font-family: var(--font-body); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.32em; text-transform: uppercase; }
 .t-overline-meta { font-family: var(--font-body); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.26em; text-transform: uppercase; }
