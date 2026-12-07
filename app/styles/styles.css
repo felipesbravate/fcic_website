@@ -290,8 +290,8 @@ body {
 
 /* ---------- results-card ---------- */
 .result-card { display: flex; flex-direction: column; overflow: hidden; }
-.result-card__top { display: flex; flex-direction: column; gap: var(--spacing-sm); padding: var(--spacing-lg); border-bottom: 1px solid var(--color-border-default); }
-.result-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-xs) var(--spacing-xl); min-height: 20px; }
+.result-card__top { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-lg); border-bottom: 1px solid var(--color-border-default); }
+.result-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-xs) var(--spacing-xl); }
 .result-card__meta { color: var(--color-text-tertiary); }
 .scoreline { display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: space-between; min-height: 64px; gap: var(--spacing-xs) var(--spacing-md); }
 .scoreline dt.is-them { color: var(--color-text-secondary); } /* the opponent, whichever row it is in */
@@ -1048,7 +1048,7 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 
   /* results-card Surface=Mobile (28:531) */
   .result-card__top { padding: var(--spacing-md); }
-  .result-card__head { flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); min-height: 0; }
+  .result-card__head { flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); }
   .scoreline { min-height: 56px; }
   .scoreline dt.t-heading-m, .scoreline dd { font-size: 20px; line-height: 24px; } /* Heading/S */
   .scoreline dt.t-heading-s { font-size: 16px; line-height: 16px; } /* Heading/XS */

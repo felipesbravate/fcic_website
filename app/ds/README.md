@@ -101,7 +101,8 @@ team switch, position card, tiles, timeline, trips...) stay in
 Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card list
 show the team crest before the name. table-row and standing-item now have it in
 Figma too, and since 7 Dec 2026 so does the results-card list: a 20x20 crest box,
-10px to the name, on desktop and phones.
+10px to the name, on desktop and phones. Same day: 20px between the header and the
+scoreline (was 12), and the header is as tall as its text (11px; was 20).
 
 ### results-row update (2 Dec 2026)
 
