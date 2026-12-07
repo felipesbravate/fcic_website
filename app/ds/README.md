@@ -57,7 +57,7 @@ fails if the CSS is out of date.
 | card-teams (132:997) | `CardTeams` | `type`: Home, Away |
 | Match card (15:885) | `MatchCard` | Team (First team / Veteranos) = `title` + `league` |
 | result-score (49:745, was "result") | `Result` | `homeScore`, `awayScore`: two 32px glass squares and the x, the same for every outcome |
-| result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN. 20px; 24px in results-row and the results-card list |
+| result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN. Label/Tiny. 20px; 24px in results-row and in the results-card list on phones |
 | results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary`, `scorers` · `where`: Home, Away. `badge`. Desktop: ground with the result-badge under it. Breakpoint Mobile below 900px: card-teams Mobile with plain scores on the right, ground and badge top right, goals below |
 | result-score (183:1014) | `ResultScore` | `type`: Win, Draw, Loss · `score` |
 | results-card (28:531) | `ResultsCard` | Team = `title` |
@@ -115,3 +115,11 @@ at the end of `app/styles/styles.css`, below 768px unless noted above). New text
 Brand/Wordmark/Desktop and /Mobile, Display/Card number, Overline/Sponsors
 (`.t-brand-wordmark-desktop`, `.t-display-card-number`...). The results-card list has no
 crests on phones, as in the Mobile variant; the label ("Away") sits under the date.
+
+### Colour variables and 05 · Matches & results (7 Dec 2026)
+
+Colour variables synced from Figma: new primitives red/900 (#7c1c1d) and green/900 (#005740);
+surface/positive is now green/900 (was green/600) and surface/negative red/900 (was red/600),
+so the W / L result-badges are darker. result-badge letters are Label/Tiny. In the
+results-card list the badge is 20px on desktop and 24px on phones, and the date column hugs
+the date (Figma 40px, was 44px).

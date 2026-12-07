@@ -24,9 +24,11 @@
   --red-400: #ff4a50;
   --red-500: #ed1c24;
   --red-600: #c8141b;
+  --red-900: #7c1c1d;
   --green-400: #4be39a;
   --green-500: #1dc973;
   --green-600: #14a35c;
+  --green-900: #005740;
   --neutral-white: #ffffff;
   --neutral-black: #000000;
   --alpha-white-4: rgba(255, 255, 255, 0.04);
@@ -58,9 +60,9 @@
   --color-surface-accent-subtle: var(--alpha-yellow-8);
   --color-surface-accent-subtle-pressed: var(--alpha-yellow-20);
   --color-surface-disabled: var(--alpha-white-8);
-  --color-surface-positive: var(--green-600);
+  --color-surface-positive: var(--green-900);
   --color-surface-positive-subtle: var(--alpha-green-12);
-  --color-surface-negative: var(--red-600);
+  --color-surface-negative: var(--red-900);
   --color-text-primary: var(--neutral-white);
   --color-text-body: var(--lavender-100);
   --color-text-secondary: var(--lavender-200);

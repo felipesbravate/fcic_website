@@ -83,7 +83,7 @@ const BADGE_LETTER = {
 
 /** result-badge. result: "Victory" | "Draw" | "Lost"; language: "CA" | "ES" | "EN". */
 export function ResultBadge({ result, language = "CA", title }) {
-  return <span className={`badge badge--${BADGE[result]} t-label-s`} title={title}>{BADGE_LETTER[language][result]}</span>;
+  return <span className={`badge badge--${BADGE[result]} t-label-xs`} title={title}>{BADGE_LETTER[language][result]}</span>;
 }
 
 /**
