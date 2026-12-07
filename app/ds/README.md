@@ -57,8 +57,8 @@ fails if the CSS is out of date.
 | card-teams (132:997) | `CardTeams` | `type`: Home, Away |
 | Match card (15:885) | `MatchCard` | Team (First team / Veteranos) = `title` + `league` |
 | result-score (49:745, was "result") | `Result` | `homeScore`, `awayScore`: two 32px glass squares and the x, the same for every outcome |
-| result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN. Label/Tiny. 20px; 24px in results-row |
-| results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary`, `scorers` · `where`: Home, Away. `badge`. Desktop: ground with the result-badge under it. Breakpoint Mobile below 900px: card-teams Mobile with plain scores on the right, ground and badge top right, goals below |
+| result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN. Label/Tiny. 20px everywhere |
+| results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary`, `scorers` · `where`: Home, Away. `badge`. Desktop and Mobile: result-badge with the ground under it (swapped 7 Dec 2026). Breakpoint Mobile below 900px: card-teams Mobile with plain scores on the right, ground and badge top right, goals below |
 | result-score (183:1014) | `ResultScore` | `type`: Win, Draw, Loss · `score` |
 | results-card (28:531) | `ResultsCard` | Team = `title` |
 | table-header (147:1614) | `TableHeader` | Surface Desktop / Mobile follows the screen width |

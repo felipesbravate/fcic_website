@@ -325,8 +325,7 @@ body {
 .badge {
   display: grid; place-items: center; width: 20px; height: 20px; flex: none;
   border-radius: 6px; color: var(--color-text-primary);
-} /* result-badge (22:171): 20px, Label/Tiny; 24px where Figma sizes the instance so */
-.results-row .badge { width: 24px; height: 24px; }
+} /* result-badge (22:171): 20px, Label/Tiny */
 .badge--draw { background: var(--color-surface-disabled); }
 .badge--win  { background: var(--color-surface-positive); }
 .badge--loss { background: var(--color-surface-negative); }

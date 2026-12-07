@@ -111,8 +111,8 @@ export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, f
         <span className={cx("results-row__away t-heading-xs", away === fcic && "is-us")}><TeamLogo src={away.crest} />{away.name}</span>
       </div>
       <div className="results-row__where">
-        <p className="results-row__ground t-body-s">{ground}</p>
         {badge && <ResultBadge {...badge} />}
+        <p className="results-row__ground t-body-s">{ground}</p>
       </div>
       {/* Breakpoint=Mobile: card-teams (Mobile) with the scores on the right, goals below */}
       <div className="results-row__teams" title={result.title}>
