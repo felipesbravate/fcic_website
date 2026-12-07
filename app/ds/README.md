@@ -57,7 +57,7 @@ fails if the CSS is out of date.
 | card-teams (132:997) | `CardTeams` | `type`: Home, Away |
 | Match card (15:885) | `MatchCard` | Team (First team / Veteranos) = `title` + `league` |
 | result-score (49:745, was "result") | `Result` | `homeScore`, `awayScore`: two 32px glass squares and the x, the same for every outcome |
-| result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN. Label/Tiny. 20px; 24px in results-row and in the results-card list on phones |
+| result-badge (22:171) | `ResultBadge` | `result`: Victory, Draw, Lost · `language`: CA, ES, EN. Label/Tiny. 20px; 24px in results-row |
 | results-row (49:761) | `ResultsRow` | `date`, `matchday`, `ground`, `fcic`, `adversary`, `scorers` · `where`: Home, Away. `badge`. Desktop: ground with the result-badge under it. Breakpoint Mobile below 900px: card-teams Mobile with plain scores on the right, ground and badge top right, goals below |
 | result-score (183:1014) | `ResultScore` | `type`: Win, Draw, Loss · `score` |
 | results-card (28:531) | `ResultsCard` | Team = `title` |
@@ -100,8 +100,8 @@ team switch, position card, tiles, timeline, trips...) stay in
 
 Felipe's decision (2 Dec 2026): table-row, standing-item and the results-card list
 show the team crest before the name. table-row and standing-item now have it in
-Figma too; the results-card list doesn't yet, so it uses the same crest box with
-the list's 10px gap.
+Figma too, and since 7 Dec 2026 so does the results-card list: a 20x20 crest box,
+10px to the name, on desktop and phones.
 
 ### results-row update (2 Dec 2026)
 
@@ -113,13 +113,12 @@ Surface=Mobile variants of Top-nav, Language switcher, Match card, card-teams, r
 and standing-card, and results-row Breakpoint=Mobile, follow the screen width in CSS (block
 at the end of `app/styles/styles.css`, below 768px unless noted above). New text styles:
 Brand/Wordmark/Desktop and /Mobile, Display/Card number, Overline/Sponsors
-(`.t-brand-wordmark-desktop`, `.t-display-card-number`...). The results-card list has no
-crests on phones, as in the Mobile variant; the label ("Away") sits under the date.
+(`.t-brand-wordmark-desktop`, `.t-display-card-number`...). In the results-card list on
+phones the label ("Away") sits under the date.
 
 ### Colour variables and 05 · Matches & results (7 Dec 2026)
 
 Colour variables synced from Figma: new primitives red/900 (#7c1c1d) and green/900 (#005740);
 surface/positive is now green/900 (was green/600) and surface/negative red/900 (was red/600),
 so the W / L result-badges are darker. result-badge letters are Label/Tiny. In the
-results-card list the badge is 20px on desktop and 24px on phones, and the date column hugs
-the date (Figma 40px, was 44px).
+results-card list the badge is 20px, and the date column is 44px (Figma hugs it at 40px; a fixed column keeps the crests lined up and fits "15 nov.").
