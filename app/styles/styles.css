@@ -504,7 +504,7 @@ body {
 .results-row__when { display: flex; flex-direction: column; gap: var(--spacing-2xs); white-space: nowrap; }
 .results-row__when .t-body-s { color: var(--color-text-tertiary); }
 .results-row__ground { color: var(--color-text-tertiary); text-align: right; }
-.results-row__where { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2xs); }
+.results-row__where { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-xs); } /* badge, then the ground: 8px on mobile, 16 on desktop */
 .results-row__match {
   grid-column: 1 / -1; grid-row: 2;
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--spacing-sm);
@@ -528,7 +528,7 @@ body {
   .results-row { grid-template-columns: 160px minmax(0, 1fr) 160px; align-items: center; height: 84px; padding: var(--spacing-md) var(--spacing-xl); gap: var(--spacing-3xl); }
   .results-row + .results-row { border-top-color: var(--color-border-subtle); }
   .results-row__match { grid-column: auto; grid-row: auto; gap: var(--spacing-3xl); }
-  .results-row__where { grid-column: 3; }
+  .results-row__where { grid-column: 3; gap: var(--spacing-md); }
   .results-row__ground { letter-spacing: 0.72px; }
   .results-row--scorers { align-items: start; } /* with scorers: as in Figma, content from the top so the goals line sits 11px under the score inside the 84px row */
   .results-row__scorers { position: absolute; top: calc(100% + 15px); left: 50%; transform: translateX(-50%); max-width: none; white-space: nowrap; }
@@ -1022,6 +1022,7 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 @media (max-width: 899px) {
   .results-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--spacing-sm); padding: var(--spacing-md); }
   .results-row__match { display: none; }
+  .results-row__where { align-self: center; } /* centred on the date block */
   .results-row__teams { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--spacing-xs); padding: var(--spacing-2xs) 0; }
   .results-row__team { display: flex; align-items: center; gap: var(--spacing-sm); min-height: 24px; }
   .results-row__name {
