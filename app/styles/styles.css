@@ -238,7 +238,7 @@ body {
 .lang-menu > summary:focus-visible { outline: none; border-color: var(--color-border-blue); box-shadow: inset 0 0 0 1px var(--color-border-blue); }
 .lang-menu .lang-menu__list { width: 100%; z-index: 30; }
 .lang-menu__list .dropdown-item { width: 100%; }
-.dropdown-item[aria-current="true"] { background: var(--color-surface-brand); color: var(--color-text-blue); }
+.dropdown-item[aria-current="true"] { background: var(--color-surface-raised); color: var(--color-text-blue); }
 
 /* ---------- Match card ---------- */
 .match-card { display: flex; flex-direction: column; gap: var(--spacing-sm); padding: var(--spacing-lg); }
@@ -310,12 +310,12 @@ body {
 
 @media (min-width: 768px) { .result-list li { gap: var(--spacing-lg); } }
 
-/* label (Figma "label" component) */
+/* label (37:4233): 4px padding, radius 4, Label/Tiny text/tertiary */
 .tag {
-  flex: none; padding: var(--spacing-2xs) var(--spacing-xs);
+  flex: none; padding: var(--spacing-2xs);
   background: var(--color-surface-glass-strong);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   font-size: 10px; line-height: 10px; letter-spacing: 0.2px; font-weight: 500;
   color: var(--color-text-tertiary);
 }
@@ -994,7 +994,7 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 .dropdown-item--sm { height: 32px; padding: 0 var(--spacing-xs); font-size: 12px; line-height: 16px; letter-spacing: 0.4px; }
 .dropdown-item--xs { height: 24px; padding: 0 var(--spacing-2xs); border-radius: var(--radius-xs); font-size: 10px; line-height: 10px; letter-spacing: 0.2px; }
 .dropdown-item.is-active, .dropdown-item:hover { background: var(--color-surface-glass-strong); color: var(--color-text-primary); }
-.dropdown-item[aria-selected="true"] { background: var(--color-surface-brand); color: var(--color-text-blue); }
+.dropdown-item[aria-selected="true"] { background: var(--color-surface-raised); color: var(--color-text-blue); }
 .dropdown-item[aria-disabled="true"] { background: transparent; color: var(--color-text-disabled); cursor: not-allowed; }
 
 /* Page hero actions row: team switch left, season dropdown right (Matches, Standings) */

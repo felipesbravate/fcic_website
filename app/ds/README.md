@@ -39,11 +39,11 @@ fails if the CSS is out of date.
 | Action link (101:3426) | `ActionLink` | `label` · `trailingIcon` · `variant` · `size` · `selected` (Selected / Unselected) |
 | Language switcher (193:2980) | `LanguageSwitcher` (Surface=Desktop), `LanguageMenu` (Surface=Mobile, State=Default / Open) | `languages`. Top-nav shows the menu below 1100px |
 | icon (193:3045) | `Chevron` | `size`: 16, 12 |
-| label (37:4233) | `Label` | |
+| label (37:4233) | `Label` | 4px padding, radius 4 (was 4/8 and 8), Label/Tiny text/tertiary on surface/glass-strong (7 Dec 2026) |
 | Divider (22:178) | `Divider` | |
 | dash-ornament (14:355) | `Dashed`, `Eyebrow` | `tone`: yellow, red |
 | back-nav (123:639) | `BackNav` | |
-| dropdown (175:840), dropdown-item (175:865), dropdown-menu (175:893) | `Dropdown`, `DropdownItem` | `size`: Medium, Small, Tiny · `options`, `value`, `onChange`, `disabled`. Hover, Pressed, Focus are CSS states; Open is the open menu |
+| dropdown (175:840), dropdown-item (175:865), dropdown-menu (175:893) | `Dropdown`, `DropdownItem` | `size`: Medium, Small, Tiny · `options`, `value`, `onChange`, `disabled`. Hover, Pressed, Focus are CSS states; Open is the open menu. Selected item: surface/raised + text/blue (was surface/brand, 7 Dec 2026) |
 | icon (114:4759) | `CaptainIcon` | `size`: Small, Large |
 | menu-item (227:3133) | `MenuItem` | `label`, `href` · State: Default, Hover, Press from CSS; Active = `active` |
 | Top-nav (80:723) | `TopNav` | `active` (links are menu-items). Surface Desktop / Mobile follows the screen width (Mobile below 1100px) |
