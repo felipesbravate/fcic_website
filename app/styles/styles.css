@@ -157,10 +157,16 @@ body {
   order: 3; flex: 1 0 100%;
   display: flex; gap: var(--spacing-lg);
   overflow-x: auto; scrollbar-width: none;
-  margin: 0 calc(var(--spacing-md) * -1); padding: var(--spacing-2xs) var(--spacing-md);
+  margin: 0 calc(var(--spacing-md) * -1); padding: 0 var(--spacing-md); /* Top-nav Mobile: links row 18px high */
 }
 .topnav__links::-webkit-scrollbar { display: none; }
-.topnav__links a { white-space: nowrap; text-transform: uppercase; } /* Action link, Small: see DS block below */
+.topnav__links a { white-space: nowrap; }
+/* menu-item (227:3133): Body/Medium/Bold, set in capitals in Figma */
+.menu-item { display: inline-flex; align-items: center; text-transform: uppercase; color: var(--color-text-secondary); transition: color .15s; }
+.menu-item:hover { color: var(--color-text-body); }
+.menu-item:active { color: var(--color-text-tertiary); }
+.menu-item.is-active { color: var(--color-text-accent); }
+.menu-item:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 4px; border-radius: var(--radius-xs); }
 
 /* Language switcher (DS 6:7): active = Button Primary, others = Button Tertiary */
 .lang {

@@ -45,7 +45,8 @@ fails if the CSS is out of date.
 | back-nav (123:639) | `BackNav` | |
 | dropdown (175:840), dropdown-item (175:865), dropdown-menu (175:893) | `Dropdown`, `DropdownItem` | `size`: Medium, Small, Tiny · `options`, `value`, `onChange`, `disabled`. Hover, Pressed, Focus are CSS states; Open is the open menu |
 | icon (114:4759) | `CaptainIcon` | `size`: Small, Large |
-| Top-nav (80:723) | `TopNav` | `active`. Surface Desktop / Mobile follows the screen width (Mobile below 1100px) |
+| menu-item (227:3133) | `MenuItem` | `label`, `href` · State: Default, Hover, Press from CSS; Active = `active` |
+| Top-nav (80:723) | `TopNav` | `active` (links are menu-items). Surface Desktop / Mobile follows the screen width (Mobile below 1100px) |
 | Footer (110:3566) | `Footer` | Surface Desktop / Mobile follows the screen width |
 | player-card (42:5140) | `PlayerCard` | `player` (photo), `number`, `captain` |
 | player-card-name (111:609) | `PlayerCardName` | `number`, `name` |

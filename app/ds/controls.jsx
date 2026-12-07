@@ -55,6 +55,19 @@ export function ActionLink({ label, variant = "Primary", size = "Medium", select
 }
 
 /**
+ * menu-item (227:3133): a Top-nav link in Body/Medium/Bold.
+ * State: Default / Hover / Press come from CSS; Active = `active` (the current page).
+ */
+export function MenuItem({ label, href, active = false, className, children = label, ...rest }) {
+  return (
+    <DSLink className={cx("menu-item t-body-m-b", active && "is-active", className)} href={href}
+      aria-current={active ? "page" : undefined} {...rest}>
+      {children}
+    </DSLink>
+  );
+}
+
+/**
  * Language switcher (193:2980), Surface=Desktop: Tiny buttons, the current language as Primary.
  * languages: [{ code, href, current }]
  */
