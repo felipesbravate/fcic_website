@@ -1,5 +1,5 @@
 // 05 · Matches & results: card-teams (132:997), Match card (15:885),
-// result (49:745), result-score (183:1014), result-badge (22:171), results-row (49:761), results-card (28:531).
+// result-score (49:745, the desktop score), result-score (183:1014, single square), result-badge (22:171), results-row (49:761), results-card (28:531).
 // Props are plain values; mapping data to them happens in app/components.
 import { Dashed, Label } from "./controls.jsx";
 import { GenericCrest, TeamLogo } from "./brand.jsx";
@@ -61,11 +61,15 @@ export function MatchCard({ title, league, type, us, them, info }) {
 
 const RESULT_TYPE = { Win: "win", Draw: "draw", Loss: "loss" };
 
-/** result (score pill). Figma props: Type (Win | Draw | Loss), Home score, Away score. */
-export function Result({ type, homeScore, awayScore, title }) {
+/**
+ * result-score (49:745): both scores in 32px glass squares with the "x" between.
+ * Neutral for every outcome; the result-badge carries Win / Draw / Loss.
+ * homeScore / awayScore; title: the outcome for the tooltip.
+ */
+export function Result({ homeScore, awayScore, title }) {
   return (
-    <span className={`result result--${RESULT_TYPE[type]}`} title={title}>
-      <b>{homeScore}</b><ScoreX size={11} /><b>{awayScore}</b>
+    <span className="result" title={title}>
+      <b className="t-heading-s">{homeScore}</b><ScoreX size={11} /><b className="t-heading-s">{awayScore}</b>
     </span>
   );
 }
@@ -83,13 +87,15 @@ export function ResultBadge({ result, language = "CA", title }) {
 }
 
 /**
- * results-row (matches page). Figma props: Date, Matchday, Ground, FCIC, Adversary,
+ * results-row (49:761). Figma props: Date, Matchday, Ground, FCIC, Adversary,
  * Where ("Home" | "Away": FCIC's side, so Away puts the adversary first).
- * fcic / adversary: { name, crest }; result: Result props;
- * scorers: optional text under the score, e.g. "Goals: Cesar R ×2 · Candy" (Overline/Tiny).
+ * fcic / adversary: { name, crest }; result: { homeScore, awayScore, title };
+ * badge: ResultBadge props; scorers: optional "Goals: Cesar R ×2 · Candy" (Overline/Tiny).
+ * Breakpoint Desktop / Mobile follows the screen width in CSS.
  */
-export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, fcic, adversary, result, scorers }) {
+export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, fcic, adversary, result, badge, scorers }) {
   const [home, away] = where === "Away" ? [adversary, fcic] : [fcic, adversary];
+  const [homeScore, awayScore] = [result.homeScore, result.awayScore];
   return (
     <li className={cx("results-row", where === "Away" && "results-row--away", scorers && "results-row--scorers")}>
       <div className="results-row__when">
@@ -97,21 +103,24 @@ export function ResultsRow({ where = "Home", date, dateTime, matchday, ground, f
         <p className="t-body-s">{matchday}</p>
       </div>
       <div className="results-row__match">
-        <span className="results-row__home t-heading-s">{home.name}<TeamLogo src={home.crest} /></span>
+        <span className={cx("results-row__home t-heading-xs", home === fcic && "is-us")}>{home.name}<TeamLogo src={home.crest} /></span>
         <span className="results-row__score">
           <Result {...result} />
           {scorers && <span className="results-row__scorers t-overline-tiny">{scorers}</span>}
         </span>
-        <span className="results-row__away t-heading-s"><TeamLogo src={away.crest} />{away.name}</span>
+        <span className={cx("results-row__away t-heading-xs", away === fcic && "is-us")}><TeamLogo src={away.crest} />{away.name}</span>
       </div>
-      <p className="results-row__ground t-body-s">{ground}</p>
-      {/* Breakpoint=Mobile: one line per team (crest, name that wraps, result-score), goals below */}
-      <div className="results-row__teams">
-        {[[home, result.homeScore], [away, result.awayScore]].map(([team, score], i) => (
+      <div className="results-row__where">
+        <p className="results-row__ground t-body-s">{ground}</p>
+        {badge && <ResultBadge {...badge} />}
+      </div>
+      {/* Breakpoint=Mobile: card-teams (Mobile) with the scores on the right, goals below */}
+      <div className="results-row__teams" title={result.title}>
+        {[[home, homeScore], [away, awayScore]].map(([team, score], i) => (
           <p key={i} className={cx("results-row__team", team === fcic && "is-us")}>
             <TeamLogo src={team.crest} />
             <span className="results-row__name">{team.name}</span>
-            <ResultScore type={result.type} score={score} />
+            <span className="results-row__goals-n t-heading-s">{score}</span>
           </p>
         ))}
       </div>

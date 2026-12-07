@@ -322,9 +322,10 @@ body {
 
 /* result-badge */
 .badge {
-  display: grid; place-items: center; width: 24px; padding: var(--spacing-2xs);
+  display: grid; place-items: center; width: 20px; height: 20px; flex: none;
   border-radius: 6px; color: var(--color-text-primary);
-}
+} /* result-badge (22:171): 20px, Label/Small; 24px where Figma sizes the instance so */
+.result-list .badge, .results-row .badge { width: 24px; height: 24px; }
 .badge--draw { background: var(--color-surface-disabled); }
 .badge--win  { background: var(--color-surface-positive); }
 .badge--loss { background: var(--color-surface-negative); }
@@ -503,6 +504,7 @@ body {
 .results-row__when { display: flex; flex-direction: column; gap: var(--spacing-2xs); white-space: nowrap; }
 .results-row__when .t-body-s { color: var(--color-text-tertiary); }
 .results-row__ground { color: var(--color-text-tertiary); text-align: right; }
+.results-row__where { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2xs); }
 .results-row__match {
   grid-column: 1 / -1; grid-row: 2;
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--spacing-sm);
@@ -515,35 +517,25 @@ body {
 .scorers { grid-column: 1 / -1; text-align: center; color: var(--color-text-secondary); }
 .scorers__label { font-size: 10px; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; color: var(--color-text-tertiary); margin-right: var(--spacing-2xs); }
 .result-card .scorers { text-align: left; margin-top: var(--spacing-xs); }
-.results-row__home, .results-row--away .results-row__away { color: var(--color-text-primary); }
-.results-row__away { color: var(--color-text-secondary); }
-.results-row--away .results-row__home { color: var(--color-text-tertiary); }
-.results-row .t-heading-s { font-size: 14px; line-height: 16px; }
+.results-row__home, .results-row__away { color: var(--color-text-secondary); }
+.results-row .is-us { color: var(--color-text-primary); }
 
 /* result (score pill): Victory = positive, Draw = glass, Loss = negative */
-.result {
-  display: inline-flex; align-items: center; gap: var(--spacing-2xs);
-  padding: var(--spacing-xs) var(--spacing-md); border-radius: var(--radius-sm);
-  background: var(--color-surface-glass-strong); color: var(--color-text-primary); white-space: nowrap;
-}
-.result b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 20px; line-height: 20px; letter-spacing: -0.01em; }
-.result span { font-size: 16px; line-height: 20px; letter-spacing: 1.2px; font-weight: 600; } /* Body/XLarge/Bold at 20 on desktop */
-.result--win { background: var(--color-surface-positive); }
-.result--loss { background: var(--color-surface-negative); }
+.result { display: inline-flex; align-items: center; gap: var(--spacing-xs); color: var(--color-text-primary); white-space: nowrap; }
+.result b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-surface-glass-strong); } /* result-score (49:745): Heading/S in 32px squares */
 
 @media (min-width: 900px) {
   .results-row { grid-template-columns: 160px minmax(0, 1fr) 160px; align-items: center; height: 84px; padding: var(--spacing-md) var(--spacing-xl); gap: var(--spacing-3xl); }
   .results-row + .results-row { border-top-color: var(--color-border-subtle); }
   .results-row__match { grid-column: auto; grid-row: auto; gap: var(--spacing-3xl); }
-  .results-row__ground { grid-column: 3; letter-spacing: 0.72px; }
+  .results-row__where { grid-column: 3; }
+  .results-row__ground { letter-spacing: 0.72px; }
   .results-row--scorers { align-items: start; } /* with scorers: as in Figma, content from the top so the goals line sits 11px under the score inside the 84px row */
-  .results-row__scorers { position: absolute; top: calc(100% + 11px); left: 50%; transform: translateX(-50%); max-width: none; white-space: nowrap; }
-  .results-row .t-heading-s { font-size: 16px; line-height: 16px; } /* Heading/XS */
-  .result span { font-size: 20px; line-height: 20px; }
+  .results-row__scorers { position: absolute; top: calc(100% + 15px); left: 50%; transform: translateX(-50%); max-width: none; white-space: nowrap; }
 }
 @media (min-width: 1440px) {
-  /* results-row (49:761): home side 375px, result, away side fills. Narrower screens keep both sides equal. */
-  .results-row__match { grid-template-columns: minmax(0, 375px) auto minmax(0, 1fr); }
+  /* results-row (49:761): 320px sides, 16px to the score, centred between date and ground */
+  .results-row__match { grid-template-columns: minmax(0, 320px) auto minmax(0, 320px); justify-content: center; gap: var(--spacing-md); }
 }
 
 /* Standings: position card + stat strip + league table */
@@ -1025,28 +1017,20 @@ a.player-card:hover { transform: translateY(-4px); border-color: var(--color-bor
 .result-score--win { background: var(--color-surface-positive); }
 .result-score--loss { background: var(--color-surface-negative); }
 
-/* results-row Breakpoint=Mobile (49:761) */
+/* results-row Breakpoint=Mobile (49:761): date + ground/badge, card-teams Mobile with the scores on the right, goals */
 .results-row__teams, .results-row__goals { display: none; }
 @media (max-width: 899px) {
-  .results-row {
-    grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--spacing-sm);
-    padding: var(--spacing-md);
-  }
+  .results-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--spacing-sm); padding: var(--spacing-md); }
   .results-row__match { display: none; }
-  .results-row__ground { align-self: center; }
-  .results-row__teams { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--spacing-xs); }
-  .results-row__team { display: flex; align-items: center; gap: var(--spacing-xs); min-height: 28px; }
+  .results-row__teams { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--spacing-xs); padding: var(--spacing-2xs) 0; }
+  .results-row__team { display: flex; align-items: center; gap: var(--spacing-sm); min-height: 24px; }
   .results-row__name {
-    flex: 1; min-width: 0; overflow-wrap: anywhere;
+    flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--color-text-secondary);
     font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch);
     font-size: 16px; line-height: 16px; letter-spacing: -0.01em; text-transform: uppercase; /* Heading/XS */
-    color: var(--color-text-tertiary);
   }
-  .results-row__team.is-us .results-row__name { color: var(--color-text-primary); }
-  /* Where=Home: FCIC first in Heading/S, the opponent in text/secondary, 12px crest gap */
-  .results-row:not(.results-row--away) .results-row__team { gap: var(--spacing-sm); }
-  .results-row:not(.results-row--away) .results-row__team.is-us .results-row__name { font-size: 20px; line-height: 20px; } /* Heading/S */
-  .results-row:not(.results-row--away) .results-row__team:not(.is-us) .results-row__name { color: var(--color-text-secondary); }
+  .results-row__team.is-us .results-row__name { color: var(--color-text-primary); font-size: 20px; line-height: 20px; } /* Heading/S */
+  .results-row__goals-n { flex: none; min-width: 14px; margin-left: var(--spacing-2xs); text-align: right; color: var(--color-text-primary); }
   .results-row__goals { grid-column: 1 / -1; display: block; color: var(--color-text-tertiary); }
 }
 

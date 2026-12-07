@@ -8,7 +8,6 @@ import {
   StandingCard as DSStandingCard, Button,
 } from "../ds/index.js";
 
-const RESULT_TYPE = { win: "Win", draw: "Draw", loss: "Loss" };
 const BADGE = { win: "Victory", draw: "Draw", loss: "Lost" };
 const US = { name: "FC Independent", crest: "/assets/crest.svg" };
 
@@ -143,7 +142,8 @@ export function ResultsRow({ match }) {
       matchday={matchday}
       fcic={match.home.isUs ? match.home : match.away}
       adversary={opponent(match)}
-      result={{ type: RESULT_TYPE[o], homeScore: match.score.home, awayScore: match.score.away, title: t.outcome[o] }}
+      result={{ homeScore: match.score.home, awayScore: match.score.away, title: t.outcome[o] }}
+      badge={{ result: BADGE[o], language: lang.toUpperCase(), title: t.outcome[o] }}
       ground={match.venue?.name ?? ""}
       scorers={scorersText(t, match)}
     />
