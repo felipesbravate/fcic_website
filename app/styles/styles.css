@@ -290,7 +290,7 @@ body {
 
 /* ---------- results-card ---------- */
 .result-card { display: flex; flex-direction: column; overflow: hidden; }
-.result-card__top { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-lg); border-bottom: 1px solid var(--color-border-default); }
+.result-card__top { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-lg); border-bottom: 1px solid var(--color-border-default); }
 .result-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-xs) var(--spacing-xl); }
 .result-card__meta { color: var(--color-text-tertiary); }
 .scoreline { display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: space-between; min-height: 64px; gap: var(--spacing-xs) var(--spacing-md); }
